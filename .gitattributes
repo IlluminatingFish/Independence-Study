@@ -1,0 +1,6 @@
+*.tex text eol=lf
+*.bib text eol=lf
+*.txt text eol=lf
+*.png binary
+# Preserve archived evidence bytes, including original Windows line endings.
+evidence/** -text whitespace=cr-at-eol

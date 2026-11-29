@@ -1,0 +1,12 @@
+\section{Technical Background and Context}
+Narrow-band FLIP uses particles near the liquid surface together with volumetric information for the liquid interior. The present work studies the downstream surface representation rather than changes to the simulation solver. Houdini's PFS produces a reconstructed field from the cached fluid input and can retain a surface VDB or extract polygons. The two output branches therefore share implicit reconstruction work.
+
+A signed distance field (SDF) describes a surface through its zero level set. VDB provides a sparse representation of volumetric data. In this study the VDB is used as a liquid level-set surface, while the polygon branch explicitly extracts a mesh from the reconstruction.
+
+For effective input particle separation $p$ and Voxel Scale $s$, the reconstruction voxel size is normally $h=ps$. Reducing $s$ refines this reconstruction without rerunning the upstream simulation at finer particle spacing. Polygon Adaptivity controls the tolerance of the extracted mesh: higher settings generally reduce polygon count. These controls act at different stages and must be evaluated separately~\citep{sidefxpfs}.
+
+Karma's \texttt{KARMA\_LEVELSET\_METHOD} controls gradient interpolation for level-set rendering. Method 0 uses linear interpolation; method 1 uses cubic interpolation and can smooth the resulting appearance at increased rendering cost~\citep{sidefxkarma}. A visual preference for smoother highlights does not itself establish physical accuracy.
+
+The fourth scene takes structural inspiration from the impinging-jet liquid sheets studied by \citet{chen2013}. That work used a volume-of-fluid method and adaptive mesh refinement to investigate atomization. Here the configuration supplies a demanding graphics test containing sheets, holes, ligaments, and detached droplets; a quantitative reproduction of the original two-phase-flow study is outside the completed experiments.
+
+\paragraph{Literature review status.} This working draft includes the directly used technical references. A broader review of FLIP, sparse level sets, surface extraction, and graphics quality--cost evaluation remains to be developed before submission.

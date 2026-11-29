@@ -1,0 +1,15 @@
+\section{Houdini Surface Advisor}
+\subsection{Input features and case retrieval}
+The V3 advisor runs local Python rules using the measured S01--S04 records. It reads the unique SDF VDB named \texttt{surface} in a selected simulation cache. Let $a\leq b\leq c$ be the sorted active bounding-box dimensions in voxels, and $N$ the active voxel count. The feature vector is
+\begin{equation}
+\mathbf f=\left[\log_2 c,\;\log_2(a/c),\;\log_2(b/c),\;\log_2\!\left(\frac{N}{abc}\right)\right].
+\end{equation}
+Each reference case uses the coordinate-wise median of three representative-frame features. Retrieval compares mean absolute feature distance. A case is used when the nearest distance is at most 0.75 and its advantage over the runner-up is at least 0.12. Otherwise, the advisor falls back to aggregation of within-case relative cost ranks, favoring configurations measured in multiple cases when available. These thresholds are design heuristics.
+
+\subsection{Preference-dependent candidate selection}
+The user selects time, storage, detail, or balanced preference and may restrict the output to Polygon or VDB. Time ranking uses downstream processing plus rendering; measurements within 2\% of the fastest are treated as close before considering storage. The 2\% rule is a ranking convention, not a statistical confidence interval. Storage preference favors smaller caches. Detail uses historically reviewed reconstruction scales. Balanced ranking limits scales using historical visual observations, then combines normalized time and storage with equal weights. The advisor returns a preferred setting and a small deduplicated set of alternatives.
+
+\subsection{Preview and adoption workflow}
+The recommendation stage reads source-cache statistics without using S05 images or its later results. A comparison session saves the recommendation, supporting measurements, and a HIP snapshot. Background \texttt{hython} workers build and render candidates in that copy, recording output geometry, images, timings, and task status. A local HTML report presents the alternatives. Choosing a candidate creates a corresponding PFS and downstream File Cache in the working scene; writing the full sequence remains an explicit user action.
+
+The implementation includes parameter-copy audits, input preservation, render-object and material binding, session records, and cancellation handling. Its main modules separate ranking, session management, worker execution, and HTML reporting. Five core recommendation unit tests were rerun during preparation of this draft and passed. The archived Houdini integration tests were not rerun for this preparation, and software-test success is distinct from recommendation effectiveness.

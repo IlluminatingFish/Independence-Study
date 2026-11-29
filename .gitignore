@@ -1,0 +1,18 @@
+# Local LaTeX build products; source figures remain versioned.
+/build/
+/main.pdf
+*.aux
+*.bbl
+*.blg
+*.log
+*.out
+*.toc
+*.lof
+*.lot
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.nav
+*.snm
+*.vrb
+.DS_Store

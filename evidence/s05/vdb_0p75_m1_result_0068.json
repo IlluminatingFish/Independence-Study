@@ -1,0 +1,67 @@
+{
+  "frame": 68,
+  "job_id": "test_4d6e586ab4",
+  "status": "complete",
+  "cache_path": "E:\\NB-FLIP_Surface_Advisor\\NB-FLIP_advisor_runs\\advisor_20261124T084650Z_c38b05c7\\tests\\test_4d6e586ab4\\vdb_0p75_m1\\cache\\frame_0068.bgeo.sc",
+  "cache_bytes": 2025788,
+  "geometry_seconds": 0.9705393000003824,
+  "render_seconds": 61.16751369999838,
+  "preview_seconds": 0.25950210000155494,
+  "geometry": {
+    "points": 1,
+    "primitives": 1,
+    "polygon_primitives": 0,
+    "active_voxels": 587956,
+    "vdb_grids": [
+      {
+        "name": "surface",
+        "active_voxels": 587956,
+        "voxel_size": [
+          0.011249999515712261,
+          0.011249999515712261,
+          0.011249999515712261
+        ],
+        "active_dimensions": [
+          143,
+          169,
+          143
+        ]
+      }
+    ]
+  },
+  "image_path": "E:\\NB-FLIP_Surface_Advisor\\NB-FLIP_advisor_runs\\advisor_20261124T084650Z_c38b05c7\\tests\\test_4d6e586ab4\\vdb_0p75_m1\\images\\frame_0068.exr",
+  "preview_path": "E:\\NB-FLIP_Surface_Advisor\\NB-FLIP_advisor_runs\\advisor_20261124T084650Z_c38b05c7\\tests\\test_4d6e586ab4\\vdb_0p75_m1\\images\\frame_0068.png",
+  "error": null,
+  "peak_ram_bytes": null,
+  "peak_vram_bytes": null,
+  "material": {
+    "request": "inherit",
+    "mode": "inherited",
+    "path": "/mat/whitewater"
+  },
+  "geometry_timing_scope": "Disk input read, PFS cook, geometry statistics and .bgeo.sc write",
+  "render_binding": {
+    "render_object_path": "/obj/check_S5",
+    "material_path": "/mat/whitewater",
+    "source_sop_path": "/obj/Scene_5/advisor_render_cache",
+    "excluded_surface_objects": [
+      "/obj/Scene_5",
+      "/obj/polygon_adt0_S5",
+      "/obj/polygon_adt005_S5",
+      "/obj/VDB_S5",
+      "/obj/polygon_adt020_S5"
+    ],
+    "proxy_merge_path": "/obj/check_S5/object_merge1"
+  },
+  "render_timing_scope": "Karma ROP wall time including scene export/loading and rendering; excludes geometry cache generation and PNG conversion",
+  "render_status": "complete",
+  "preview_transform": {
+    "display": "sRGB - Display",
+    "view": "Un-tone-mapped",
+    "input_space": "Linear Rec.709 (sRGB)",
+    "config_path": "E:/Houdini 21.0.440/packages/ocio/houdini-config-v2.1.0_aces-v1.3_ocio-v2.3.ocio",
+    "status": "ready"
+  },
+  "worker_initialization_seconds": 0.8275347999988298,
+  "actual_levelset_environment": "1"
+}

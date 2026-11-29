@@ -1,14 +1,56 @@
-\documentclass{article}
-\usepackage{graphicx} % Required for inserting images
-
-\title{Independence Study}
-\author{ZHAO MNGYU}
-\date{November 2026}
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{newtxtext,newtxmath}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{booktabs,tabularx,array}
+\usepackage{amsmath}
+\usepackage{caption,subcaption}
+\usepackage{enumitem}
+\usepackage[section]{placeins}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+\hypersetup{pdftitle={Surface Representation and Parameter Selection for Narrow-Band FLIP Fluids},pdfsubject={Independent Study Report -- working draft}}
+\input{metadata}
+\graphicspath{{figures/}}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{0.3em}
+\setlist{nosep,leftmargin=*}
+\captionsetup{font=small,labelfont=bf}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small NB-FLIP Surface Advisor}
+\fancyhead[R]{\small Independent Study Report}
+\fancyfoot[L]{\footnotesize Working draft}
+\fancyfoot[R]{\thepage}
+\setlength{\headheight}{14pt}
+\title{\ReportTitle\\[0.4em]\large \ReportSubtitle}
+\author{\AuthorName\\\small \Affiliation\\\small Supervisor: \SupervisorName}
+\date{\ReportDate}
 
 \begin{document}
-
 \maketitle
-
-\section{Introduction}
-
+\begin{center}
+\small\textit{Senior Computer Science Independent Study Report --- working draft}
+\end{center}
+\input{sections/abstract}
+\input{sections/introduction}
+\input{sections/background}
+\input{sections/method}
+\input{sections/results}
+\input{sections/diagnosis}
+\input{sections/advisor}
+\input{sections/validation}
+\input{sections/discussion}
+\input{sections/conclusion}
+\bibliographystyle{plainnat}
+\bibliography{references}
+\clearpage
+\appendix
+\input{sections/provenance}
 \end{document}

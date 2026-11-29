@@ -1,0 +1,52 @@
+{
+  "frame": 68,
+  "job_id": "test_4d6e586ab4",
+  "status": "complete",
+  "cache_path": "E:\\NB-FLIP_Surface_Advisor\\NB-FLIP_advisor_runs\\advisor_20261124T084650Z_c38b05c7\\tests\\test_4d6e586ab4\\poly_1_0p005\\cache\\frame_0068.bgeo.sc",
+  "cache_bytes": 778528,
+  "geometry_seconds": 1.0044176000010339,
+  "render_seconds": 12.518019600000116,
+  "preview_seconds": 0.26015039999765577,
+  "geometry": {
+    "points": 53862,
+    "primitives": 55720,
+    "polygon_primitives": 55720,
+    "active_voxels": null,
+    "vdb_grids": []
+  },
+  "image_path": "E:\\NB-FLIP_Surface_Advisor\\NB-FLIP_advisor_runs\\advisor_20261124T084650Z_c38b05c7\\tests\\test_4d6e586ab4\\poly_1_0p005\\images\\frame_0068.exr",
+  "preview_path": "E:\\NB-FLIP_Surface_Advisor\\NB-FLIP_advisor_runs\\advisor_20261124T084650Z_c38b05c7\\tests\\test_4d6e586ab4\\poly_1_0p005\\images\\frame_0068.png",
+  "error": null,
+  "peak_ram_bytes": null,
+  "peak_vram_bytes": null,
+  "material": {
+    "request": "inherit",
+    "mode": "inherited",
+    "path": "/mat/whitewater"
+  },
+  "geometry_timing_scope": "Disk input read, PFS cook, geometry statistics and .bgeo.sc write",
+  "render_binding": {
+    "render_object_path": "/obj/check_S5",
+    "material_path": "/mat/whitewater",
+    "source_sop_path": "/obj/Scene_5/advisor_render_cache",
+    "excluded_surface_objects": [
+      "/obj/Scene_5",
+      "/obj/polygon_adt0_S5",
+      "/obj/polygon_adt005_S5",
+      "/obj/VDB_S5",
+      "/obj/polygon_adt020_S5"
+    ],
+    "proxy_merge_path": "/obj/check_S5/object_merge1"
+  },
+  "render_timing_scope": "Karma ROP wall time including scene export/loading and rendering; excludes geometry cache generation and PNG conversion",
+  "render_status": "complete",
+  "preview_transform": {
+    "display": "sRGB - Display",
+    "view": "Un-tone-mapped",
+    "input_space": "Linear Rec.709 (sRGB)",
+    "config_path": "E:/Houdini 21.0.440/packages/ocio/houdini-config-v2.1.0_aces-v1.3_ocio-v2.3.ocio",
+    "status": "ready"
+  },
+  "worker_initialization_seconds": 0.8506844000003184,
+  "actual_levelset_environment": "1"
+}

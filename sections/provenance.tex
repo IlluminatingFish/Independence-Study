@@ -1,0 +1,12 @@
+\section{Artifact Provenance and Draft Status}
+This editable report project was prepared from the research handoff dated 24 November 2026. It preserves selected original PNGs and a small set of numerical records; it does not include the full simulation caches. No fluid simulations or rendering experiments were rerun to create the report. Claims in this draft summarize archived evidence. The standalone LaTeX compilation is validated separately from the experiments.
+
+\begin{description}[style=nextline]
+\item[Formal experiment records] The original handoff's \path{docs/SCENE1_EXPERIMENT_RECORD.md} through \path{docs/SCENE4_EXPERIMENT_RECORD.md} contain batch definitions and final observations.
+\item[Main quantitative table] \path{evidence/scene4_voxel_scale_20261124_performance.csv} is copied from the original dataset. Variant IDs H--M are the final IDs.
+\item[S05 preview evidence] The three JSON results in \path{evidence/s05/} come from session \path{advisor_20261124T084650Z_c38b05c7}, job \path{test_4d6e586ab4}, frame 68. The original session includes the recommendation manifest and selection record.
+\item[Figure provenance] \path{evidence/figure_sources.csv} maps each unchanged report image to its source path and SHA-256 digest.
+\item[Software mechanism] The source implementation is in the handoff's \path{houdini/} directory, especially \path{surface_recommendations.py}, \path{advisor_session.py}, \path{advisor_worker.py}, and \path{advisor_report.py}.
+\end{description}
+
+Before submission, replace the author, affiliation, and supervisor placeholders in \texttt{metadata.tex}; confirm the institution's required format; complete the literature review and batch-level hardware description; and review all interpretations with the project author. The report is an editable working draft, not a claim of peer-reviewed publication or completed full-sequence prospective validation.
