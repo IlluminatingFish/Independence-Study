@@ -11,7 +11,7 @@ This repository was created from the user's Overleaf project.
 3. Choose Pull GitHub changes into Overleaf, then recompile.
 4. Use main.tex as the main document and pdfLaTeX as the compiler.
 5. Fill in department/university and supervisor in metadata.tex.
-The author name is preserved exactly from the initial Overleaf import.
+Author: Yuhan Li (given name: Yuhan; family name: Li).
 
 GitHub synchronization is manual. A push to GitHub does not itself update
 the Overleaf editor or prove that an Overleaf compile has succeeded.
