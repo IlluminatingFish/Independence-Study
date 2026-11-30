@@ -2,7 +2,7 @@
 \subsection{Scenes and variables}
 The reference experiments vary output representation, Voxel Scale, polygon Adaptivity, and VDB interpolation method. Paired comparisons use the same source simulation and corresponding scene frame, camera, material, and lighting, except when a diagnostic explicitly changes one of those controls. The scene coverage is summarized in Table~\ref{tab:scenes}. The implementation targets Houdini 21; the archived work uses Houdini 21.0.440 and the PFS template recorded in the handoff.
 
-\begin{table}[htbp]
+\begin{table*}[t]
 \centering\small
 \caption{Completed experiment coverage. S05 is reserved for prospective evaluation.}
 \label{tab:scenes}
@@ -16,7 +16,7 @@ S04 & Impinging-jet breakup & Holes, bridges, ligaments & 31--60; 51--60 \\
 S05 & Injection and container filling & Thin filament, detached drop & 68 only \\
 \bottomrule
 \end{tabularx}
-\end{table}
+\end{table*}
 
 \subsection{Measurements and comparison scope}
 Geometry processing and saving, $T_g$, are recorded separately from Karma rendering, $T_r$. Within a matched batch, total downstream time is $T=T_g+T_r$; it excludes upstream simulation. Storage comparisons use disk cache sizes. The S01--S03 compressed \texttt{.bgeo.sc} measurements were supplementary runs, while their cited rendering times come from the original timing batches. Their provenance is retained rather than treating the two batches as one newly timed pipeline.

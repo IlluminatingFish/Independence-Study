@@ -2,12 +2,13 @@
 \subsection{Environment contribution to a red highlight}
 In S02 frame 118, a red region initially raises concern about polygon appearance. Keeping the polygon geometry fixed and desaturating the red-and-white building in the environment map reduces the diagnostic region's red-pixel count from 318 to 4. Increasing samples from 64 to 256 instead changes the count from 318 to 315. These controls support a strong environment contribution rather than an explanation based solely on sampling noise or mesh failure. Normal and triangulation controls affect appearance but do not remove the same feature in the manner of environment desaturation. Separate reflection and refraction AOVs were not available to establish the exact transport path.
 
-\begin{figure}[htbp]
+\begin{figure*}[t]
 \centering
 \includegraphics[width=\linewidth]{s02_red_source.png}
 \caption{S02 frame-118 diagnostic, from left: original Polygon, environment building desaturated, normals from a fixed SDF, and denser mesh projected to that SDF. The environment control substantially suppresses the red feature without changing the original geometry.}
 \label{fig:environment}
-\end{figure}
+\Description{Four views of the same viscous liquid compare the original polygon render, a desaturated environment, modified normals, and a denser projected mesh.}
+\end{figure*}
 
 \subsection{Ray bias in a thin liquid sheet}
 In S04, a conspicuous dark lower sheet in direct VDB rendering is substantially improved by reducing Ray Bias from 0.001 to $10^{-5}$ while retaining the same VDB geometry. The observation identifies a rendering-parameter contribution to an apparent representation difference. The corrected thirty-frame VDB runs and the three checked polygon frames should not be misrepresented as a complete uniformly configured thirty-frame comparison. Table~\ref{tab:s04} uses the subsequent ten-frame batch where all configurations share the smaller bias.

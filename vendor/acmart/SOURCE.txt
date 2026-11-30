@@ -1,0 +1,9 @@
+ACM acmart 2.22 (2026-11-24), unmodified upstream files.
+Downloaded 2026-11-29 from:
+https://mirrors.mit.edu/CTAN/macros/latex/contrib/acmart.zip
+Package: https://ctan.org/pkg/acmart
+License: LaTeX Project Public License 1.3; see acmart.dtx.
+acmart.cls generated from acmart.dtx using tex acmart.ins.
+The original source is included here to meet the distribution terms.
+The report uses the documented nonacm option.
+Archive SHA-256: dca99bd254bb40a419dc9fe034d7db39b1a22e428604e241c0474c31463f9574

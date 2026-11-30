@@ -1,7 +1,22 @@
 NB-FLIP Independent Study Report -- editable LaTeX project
 
-This is an English, single-column research-report draft, using the standard
-article class. It is not an official university, ACM, or IEEE template.
+This is an English, two-column independent-study report using ACM's official
+acmart class with the acmtog layout (also used for SIGGRAPH technical papers).
+The documented nonacm option omits ACM publication and rights boilerplate.
+This is a Rutgers course report, not a published or accepted ACM paper, and
+the layout is not a Rutgers-mandated template.
+
+LAYOUT SOURCE
+ACM SIGGRAPH author instructions:
+https://www.siggraph.org/preparing-your-content/author-instructions/
+Class: acmart 2.22 (2026-11-24), obtained from CTAN.
+https://ctan.org/pkg/acmart
+The unmodified class and ACM-Reference-Format.bst are bundled so local and
+Overleaf builds use the same version. Upstream source, license notices and
+download provenance are preserved in vendor/acmart/.
+The report uses author-year citations, full-width comparison figures and
+wide experiment tables, plus a compact single-column S05 timing table.
+Scientific prose and the approved Introduction were retained in this layout update.
 
 OVERLEAF AND GITHUB
 Repository: https://github.com/IlluminatingFish/Independence-Study
@@ -10,7 +25,9 @@ This repository was created from the user's Overleaf project.
 2. Open Integrations > GitHub (or Menu > GitHub in the old interface).
 3. Choose Pull GitHub changes into Overleaf, then recompile.
 4. Use main.tex as the main document and pdfLaTeX as the compiler.
-5. Fill in department/university and supervisor in metadata.tex.
+5. Confirm the affiliation and fill in the supervisor in metadata.tex.
+   The campus/city is intentionally unspecified; add it to main.tex if needed.
+   The supervisor is not displayed on the title until their name is confirmed.
 Author: Yuhan Li (given name: Yuhan; family name: Li).
 
 GitHub synchronization is manual. A push to GitHub does not itself update
@@ -19,7 +36,10 @@ See https://docs.overleaf.com/integrations-and-add-ons/git-integration-and-githu
 
 FILES
 main.tex                 Document entry point and styling.
-metadata.tex             Author metadata and affiliation/supervisor placeholders.
+metadata.tex             Author metadata and supervisor placeholder.
+acmart.cls               Official ACM document class, unmodified.
+ACM-Reference-Format.bst  Official bibliography style, unmodified.
+vendor/acmart/           Original template source and provenance.
 sections/                Editable draft text, divided by topic.
 references.bib           Verified starting bibliography; expand before submission.
 figures/                 Unchanged copies of selected archived project figures.
@@ -44,4 +64,4 @@ VDB spacing is about 0.01125. See the draft's limitations.
 Before final submission: complete metadata and related work, confirm required
 format, add exact hardware descriptions by batch, and review the claims and figures.
 The repository excludes generated PDF, auxiliary build files, and large simulation
-caches. Compile main.tex to generate the report PDF; the current draft is nine pages.
+caches. Compile main.tex to generate the report PDF.

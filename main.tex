@@ -1,45 +1,35 @@
-\documentclass[11pt,letterpaper]{article}
-\usepackage[margin=1in]{geometry}
-\usepackage[T1]{fontenc}
-\usepackage[utf8]{inputenc}
-\usepackage{newtxtext,newtxmath}
-\usepackage{microtype}
-\usepackage{graphicx}
-\usepackage{booktabs,tabularx,array}
-\usepackage{amsmath}
-\usepackage{caption,subcaption}
+% Official ACM graphics layout, used as a non-ACM independent-study report.
+% The unmodified class and bibliography style are bundled for Overleaf parity.
+\documentclass[acmtog,nonacm]{acmart}
+\usepackage{tabularx,array}
+\usepackage{subcaption}
 \usepackage{enumitem}
-\usepackage[section]{placeins}
-\usepackage{xcolor}
-\usepackage{fancyhdr}
-\usepackage[numbers,sort&compress]{natbib}
-\usepackage[hidelinks]{hyperref}
+\usepackage{placeins}
 \usepackage{xurl}
-\hypersetup{pdftitle={Surface Representation and Parameter Selection for Narrow-Band FLIP Fluids},pdfsubject={Independent Study Report -- working draft}}
+\settopmatter{printacmref=false,printccs=false,printfolios=true}
+\setcopyright{none}
+\citestyle{acmauthoryear}
+\hypersetup{hidelinks}
 \input{metadata}
-\hypersetup{pdfauthor={\AuthorName}}
 \graphicspath{{figures/}}
 \setlength{\emergencystretch}{2em}
-\setlength{\parskip}{0.3em}
-\setlist{nosep,leftmargin=*}
-\captionsetup{font=small,labelfont=bf}
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{\small NB-FLIP Surface Advisor}
-\fancyhead[R]{\small Independent Study Report}
-\fancyfoot[L]{\footnotesize Working draft}
-\fancyfoot[R]{\thepage}
-\setlength{\headheight}{14pt}
-\title{\ReportTitle\\[0.4em]\large \ReportSubtitle}
-\author{\AuthorName\\\small \Affiliation\\\small Supervisor: \SupervisorName}
-\date{\ReportDate}
+\setlist{topsep=0.4em,itemsep=0.25em,parsep=0pt,leftmargin=*}
+\title[NB-FLIP Surface Representation and Parameter Selection]{%
+  \texorpdfstring{Surface Representation and Parameter Selection\\
+  for Narrow-Band FLIP Fluids}{\ReportTitle}}
+\subtitle{\texorpdfstring{\ReportSubtitle\\[0.4em]
+  {\normalfont\normalsize Independent Study Report \textbullet\ \ReportDate}}%
+  {\ReportSubtitle; Independent Study Report; \ReportDate}}
+\author{\AuthorName}
+% Campus/city remains unspecified until the author confirms it.
+\affiliation{\institution{\Affiliation}\city{}\country{United States}}
+\authorsaddresses{}
 
 \begin{document}
-\maketitle
-\begin{center}
-\small\textit{Senior Computer Science Independent Study Report --- working draft}
-\end{center}
 \input{sections/abstract}
+\maketitle
+\hypersetup{pdfauthor={\AuthorName},pdfsubject={Independent Study Report}}
+\raggedbottom
 \input{sections/introduction}
 \input{sections/background}
 \input{sections/method}
@@ -49,9 +39,9 @@
 \input{sections/validation}
 \input{sections/discussion}
 \input{sections/conclusion}
-\bibliographystyle{plainnat}
+\FloatBarrier
+\bibliographystyle{ACM-Reference-Format}
 \bibliography{references}
-\clearpage
 \appendix
 \input{sections/provenance}
 \end{document}

@@ -14,11 +14,11 @@ Table~\ref{tab:s04} reports the separate frames 51--60 experiment with Ray Bias 
 
 Scale 0.50 incurs substantially greater cost without a corresponding visible benefit identified in this shot. Scale 1.00 retains the principal sheets and ligaments but loses some tiny droplets, making Scale 0.75 relevant when these details matter. Figure~\ref{fig:s04} shows the archived local comparisons.
 
-\begin{table}[htbp]
+\begin{table*}[t]
 \centering\small
 \caption{S04 frames 51--60, common Ray Bias $10^{-5}$. Times are seconds for ten frames; storage labels follow the original record. P denotes Polygon; V denotes VDB method 1.}
 \label{tab:s04}
-\begin{tabular}{@{}llrrrrr@{}}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llrrrrr@{}}
 \toprule ID & Output & Scale & Adaptivity & $T_g$ & $T_r$ & Total / cache \\
 \midrule
 H & P & 0.50 & 0.020 & 1522 & 231 & 1753 / 0.99 GB \\
@@ -28,12 +28,13 @@ K & P & 1.00 & 0.005 & 312 & 198 & 510 / 642 MB \\
 L & P & 1.00 & 0.020 & 392 & 186 & 578 / 459 MB \\
 M & V & 1.00 & ---   & 325 & 514 & 839 / 837 MB \\
 \bottomrule
-\end{tabular}
-\end{table}
+\end{tabular*}
+\end{table*}
 
-\begin{figure}[htbp]
+\begin{figure*}[t]
 \centering
 \includegraphics[width=\linewidth]{s04_details_f0060.png}
 \caption{Archived core and edge crops for S04 frame 60. Columns H--M correspond to Table~\ref{tab:s04}. Principal structures persist across the configurations, with local differences in highlights and small details. The figure supports shot-specific inspection rather than a universal visual-equivalence claim.}
 \label{fig:s04}
-\end{figure}
+\Description{Two rows of six crops compare the core and edge of the impinging-jet surface at frame 60 for variants H through M.}
+\end{figure*}

@@ -3,10 +3,11 @@ The new injection-and-filling shot is excluded from the reference ranking data. 
 
 \begin{table}[htbp]
 \centering\small
+\setlength{\tabcolsep}{3pt}
 \caption{Recorded S05 frame-68 previews. Polygon candidates use Adaptivity 0.005. The VDB candidate uses method 1.}
 \label{tab:s05}
 \begin{tabular}{@{}lrrrr@{}}
-\toprule Output & Scale & Geometry (s) & Render (s) & Cache (bytes) \\
+\toprule Output & Scale & $T_g$ (s) & $T_r$ (s) & Cache (bytes) \\
 \midrule
 Polygon & 1.00 & 1.004 & 12.518 & 778,528 \\
 Polygon & 0.75 & 1.540 & 12.375 & 1,294,060 \\
@@ -15,7 +16,7 @@ VDB & 0.75 & 0.971 & 61.168 & 2,025,788 \\
 \end{tabular}
 \end{table}
 
-\begin{figure}[htbp]
+\begin{figure*}[t]
 \centering
 \begin{subfigure}{0.32\linewidth}
 \includegraphics[width=\linewidth]{s05_polygon_100.png}
@@ -31,7 +32,8 @@ VDB & 0.75 & 0.971 & 61.168 & 2,025,788 \\
 \end{subfigure}
 \caption{Actual S05 frame-68 previews. The algorithm first recommends (a); the recorded user selection is (b); the author prefers (c) visually. These three outcomes represent different decisions.}
 \label{fig:s05}
-\end{figure}
+\Description{Three previews of S05 frame 68 show polygon surfaces at scales 1.00 and 0.75, followed by a directly rendered VDB surface at scale 0.75.}
+\end{figure*}
 
 The first recommendation is Polygon at Scale 1.00. The author's visual preference is VDB 0.75, followed by Polygon 0.75 and Polygon 1.00. The saved session instead adopts Polygon 0.75, with final-sequence cache writing still marked false. The preferred VDB image takes approximately 4.94 times the rendering time of Polygon 0.75. This example demonstrates why visual preference, algorithmic first choice, and a cost-aware adopted choice should be reported separately.
 
