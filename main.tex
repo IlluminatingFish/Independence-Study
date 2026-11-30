@@ -10,6 +10,15 @@
 \setcopyright{none}
 \citestyle{acmauthoryear}
 \hypersetup{hidelinks}
+% Center the report's title block; acmtog uses left alignment by default.
+% These overrides are local to the report, leaving acmart.cls unmodified.
+\makeatletter
+\patchcmd{\@mktitle@i}{\raggedright}{\centering}{}%
+  {\PackageError{report-layout}{Could not center the title block}{Check the acmart version.}}
+\patchcmd{\@mkauthors@i}{\noindent\addresses\@typeset@author@line}%
+  {\centering\noindent\addresses\@typeset@author@line}{}%
+  {\PackageError{report-layout}{Could not center the author block}{Check the acmart version.}}
+\makeatother
 \input{metadata}
 \graphicspath{{figures/}}
 \setlength{\emergencystretch}{2em}

@@ -16,6 +16,7 @@ Overleaf builds use the same version. Upstream source, license notices and
 download provenance are preserved in vendor/acmart/.
 The report uses author-year citations, full-width comparison figures and
 wide experiment tables, plus a compact single-column S05 timing table.
+Report-local overrides center the title, subtitle and author/affiliation block.
 Scientific prose and the approved Introduction were retained in this layout update.
 
 OVERLEAF AND GITHUB
