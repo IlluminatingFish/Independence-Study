@@ -5,7 +5,6 @@ This independent study investigates these choices using Houdini's Particle Fluid
 
 This work makes two main contributions:
 \begin{enumerate}
-\item \textbf{A comparative pipeline for fluid surface representation.} We establish a Houdini pipeline covering scene construction, simulation caching, surface reconstruction, rendering, and evaluation. We design four cases with different liquid structures and compare directly rendered SDF VDB surfaces with polygon meshes. Matched inputs and viewing conditions within each comparison allow us to evaluate visible detail, geometry-processing time, rendering time, and disk storage, while controlled tests help explain the observed differences.
-\item \textbf{A Houdini advisor for surface parameter selection.} We design and implement an advisor that uses simulation-cache statistics, historical experimental results, and user preferences to recommend surface representations and reconstruction settings. The tool generates candidate previews, records their processing and rendering costs, and presents the alternatives for comparison. Users can then select a candidate and create the corresponding PFS and output File Cache in their working scene.
+\item We build a \textbf{Houdini comparison pipeline} to evaluate the appearance, processing and rendering time, and storage requirements of VDB and polygon surfaces across four fluid cases.
+\item We design a \textbf{Houdini advisor} that uses historical experiments and user preferences to recommend surface settings and provide candidate previews for comparison and selection.
 \end{enumerate}
-The advisor is examined on one representative frame of a fifth scene, with recommendations generated before the candidate previews.
