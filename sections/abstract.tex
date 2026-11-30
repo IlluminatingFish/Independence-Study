@@ -1,3 +1,35 @@
 \begin{abstract}
 After a narrow-band FLIP simulation has been computed, surface reconstruction and representation remain consequential production decisions. This study compares polygon meshes and directly rendered signed-distance-field VDB surfaces, varying reconstruction resolution, polygon adaptivity, and level-set gradient interpolation in Houdini. Four reference scenes support comparisons of geometry processing, rendering time, disk storage, and visible structure. In an impinging-jet scene, increasing polygon adaptivity from 0 to 0.020 reduces the frame-60 polygon count by 45.2\%, with no choice-changing visual loss identified by the author under the tested viewing conditions. In a separate, uniformly configured ten-frame comparison, a polygon candidate reduces processing-plus-rendering time by 39.2\% relative to the tested VDB candidate at the same reconstruction scale. Controlled diagnostics identify contributions from environment lighting, ray bias, and container clipping to apparent representation differences. A case-based Houdini prototype turns the measurements into candidate recommendations and isolated previews. A prospective test on one frame of a fifth scene exposes visible filament loss in the first recommendation, while retaining useful alternatives. The results support evidence-guided candidate selection with user review within the tested conditions.
 \end{abstract}
+
+% A. 我们的表现于
+
+% Methodolgy 
+
+% 1. How to implement the advisor? 
+
+% B. Contribution
+
+% 1. polygon在几种场景情景下，几何体积和budget优化上优于VDB
+
+% 2. Houdini advisor
+
+% 3. 搭了一个框架，情景创建+完整实验
+
+% C. Polygon 将内部粒子也polygonize
+
+% D. 
+
+% 1. Houdini 搭建的截图
+
+% 2. Qualitive analysis
+
+% 一组对比图，VDB & Polygon, 差距比较明显，并且支持我们的结论
+
+% 3. quantative
+
+% 表格，统计一下每一个case 对比值
+
+% 后处理的时间，复杂度，渲染之后定量的分析。RGB值加权平均
+
+
