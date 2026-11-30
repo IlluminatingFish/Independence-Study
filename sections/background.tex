@@ -1,5 +1,5 @@
 \section{Technical Background and Context}
-Narrow-band FLIP uses particles near the liquid surface together with volumetric information for the liquid interior. The present work studies the downstream surface representation rather than changes to the simulation solver. Houdini's PFS produces a reconstructed field from the cached fluid input and can retain a surface VDB or extract polygons. The two output branches therefore share implicit reconstruction work.
+Surface reconstruction estimates a continuous liquid boundary from discrete particle samples. Irregular particle distributions make it challenging to obtain smooth surfaces while retaining thin streams and sharp features. \citet{yu2013} address this challenge using anisotropic kernels whose orientation and scale reflect the local particle distribution. In our NB-FLIP pipeline, Houdini's Particle Fluid Surface (PFS) workflow reconstructs and filters a surface field from cached fluid data, then outputs either a surface VDB or an extracted polygon mesh~\citep{sidefxpfs}.
 
 A signed distance field (SDF) describes a surface through its zero level set. VDB provides a sparse representation of volumetric data. In this study the VDB is used as a liquid level-set surface, while the polygon branch explicitly extracts a mesh from the reconstruction.
 
