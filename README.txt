@@ -65,7 +65,7 @@ The S05 prospective comparison covers frame 68 only.
 S01-S03 compressed-cache measurements and original rendering times are separate
 batches. RAM/VRAM peaks and repeated-run confidence intervals were not measured.
 The S05 web page's voxel-size display is known to be incorrect; measured output
-VDB spacing is about 0.01125. See the draft's limitations.
+VDB spacing is about 0.01125.
 
 Before final submission: complete metadata and related work, confirm required
 format, add exact hardware descriptions by batch, and review the claims and figures.
