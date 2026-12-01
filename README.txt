@@ -14,8 +14,7 @@ https://ctan.org/pkg/acmart
 The unmodified class and ACM-Reference-Format.bst are bundled so local and
 Overleaf builds use the same version. Upstream source, license notices and
 download provenance are preserved in vendor/acmart/.
-The report uses author-year citations, full-width comparison figures and
-wide experiment tables, plus a compact single-column S05 timing table.
+The report uses author-year citations, comparison figures, and experiment tables.
 Report-local overrides center the title, subtitle and author/affiliation block.
 Scientific prose and the approved Introduction were retained in this layout update.
 
@@ -45,6 +44,12 @@ sections/                Editable draft text, divided by topic.
 references.bib           Verified starting bibliography; expand before submission.
 figures/                 Unchanged copies of selected archived project figures.
 evidence/                Supporting data, original S05 results, figure provenance.
+
+COLLABORATOR SECTIONS
+sections/advisor.tex and sections/validation.tex are reserved for another
+collaborator to write the advisor implementation and evaluation. They currently
+contain section headings only. Leave these sections empty during other revisions
+unless the user explicitly requests changes to this arrangement.
 
 LOCAL BUILD (run inside the project directory)
 pdflatex -interaction=nonstopmode -halt-on-error main.tex
