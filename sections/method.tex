@@ -1,12 +1,10 @@
 \section{Experimental Method}
 \subsection{Scenes and variables}
-The reference experiments vary output representation, Voxel Scale, polygon Adaptivity, and VDB interpolation method. Paired comparisons use the same source simulation and corresponding scene frame, camera, material, and lighting, except when a diagnostic explicitly changes one of those controls. The scene coverage is summarized in Table~\ref{tab:scenes}. The implementation targets Houdini 21; the archived work uses Houdini 21.0.440 and the PFS template recorded in the handoff.
-
-The fourth scene takes structural inspiration from the impinging-jet liquid sheets studied by \citet{chen2013}. That work used a volume-of-fluid method and adaptive mesh refinement to investigate atomization. Here the configuration supplies a demanding graphics test containing sheets, holes, ligaments, and detached droplets; a quantitative reproduction of the original two-phase-flow study is outside the completed experiments.
+The experiments vary output representation, Voxel Scale, polygon Adaptivity, and VDB interpolation method. Paired comparisons use the same source simulation and corresponding scene frame, camera, material, and lighting, except when a diagnostic explicitly changes one of those controls. The five experimental scenes are summarized in Table~\ref{tab:scenes}. The implementation targets Houdini 21; the archived work uses Houdini 21.0.440 and the PFS template recorded in the handoff.
 
 \begin{table*}[t]
 \centering\small
-\caption{Completed experiment coverage. S05 is reserved for prospective evaluation.}
+\caption{Overview of the five experimental scenes.}
 \label{tab:scenes}
 \begin{tabularx}{\linewidth}{@{}lXXl@{}}
 \toprule Scene & Content & Main structures & Evaluated frames \\
