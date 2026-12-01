@@ -45,11 +45,11 @@ references.bib           Verified starting bibliography; expand before submissio
 figures/                 Unchanged copies of selected archived project figures.
 evidence/                Supporting data, original S05 results, figure provenance.
 
-COLLABORATOR SECTIONS
-sections/advisor.tex and sections/validation.tex are reserved for another
-collaborator to write the advisor implementation and evaluation. They currently
-contain section headings only. Leave these sections empty during other revisions
-unless the user explicitly requests changes to this arrangement.
+COLLABORATOR SECTION
+sections/advisor.tex is reserved for another collaborator to write the advisor
+implementation and experimental results in one section. It currently contains
+the section heading only. Leave this section empty during other revisions unless
+the user explicitly requests changes to this arrangement.
 
 LOCAL BUILD (run inside the project directory)
 pdflatex -interaction=nonstopmode -halt-on-error main.tex

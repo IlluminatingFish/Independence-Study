@@ -31,3 +31,14 @@ Adaptive meshing provides further reductions in geometric complexity. In S04, in
 \label{fig:s04}
 \Description{Two columns compare Polygon and directly rendered VDB at matched settings. Full views of the impinging jets appear above matching crops of the central folds.}
 \end{figure}
+
+\subsection{Effects of rendering settings}
+Rendering settings also affect perceived surface differences. In S02, desaturating the building in the environment map suppresses the red highlight while leaving polygon geometry unchanged (Figure~\ref{fig:environment}). In S04, reducing Ray Bias from 0.001 to $10^{-5}$ substantially reduces the dark-sheet artifact in direct VDB rendering without changing the cached surface. These tests demonstrate the importance of controlling lighting and ray-intersection settings when comparing surface representations.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\linewidth]{s02_red_source.png}
+\caption{S02 at frame 118: original render, desaturated environment, modified normals, and denser mesh (left to right). Desaturating the environment suppresses the red highlight without changing the polygon geometry.}
+\label{fig:environment}
+\Description{Four views of the same viscous liquid compare the original polygon render, a desaturated environment, modified normals, and a denser projected mesh.}
+\end{figure*}
