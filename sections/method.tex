@@ -6,21 +6,19 @@ The experiments vary output representation, Voxel Scale, polygon Adaptivity, and
 \centering\small
 \caption{Overview of the five experimental scenes.}
 \label{tab:scenes}
-\begin{tabularx}{\linewidth}{@{}lXXl@{}}
-\toprule Scene & Content & Main structures & Evaluated frames \\
+\begin{tabularx}{\linewidth}{@{}lXX@{}}
+\toprule Scene & Content & Main structures \\
 \midrule
-S01 & Character-induced splashing & Sheets, threads, droplets & 30--40 \\
-S02 & Viscous pouring and accumulation & Rounded surfaces, highlights & 91--120 \\
-S03 & Overflow and curved liquid sheet & Sheet boundaries, bends & 51--80 \\
-S04 & Impinging-jet breakup & Holes, bridges, ligaments & 31--60; 51--60 \\
-S05 & Injection and container filling & Thin filament, detached drop & 68 only \\
+S01 & Character-induced splashing & Sheets, threads, droplets \\
+S02 & Viscous pouring and accumulation & Rounded surfaces, highlights \\
+S03 & Overflow and curved liquid sheet & Sheet boundaries, bends \\
+S04 & Impinging-jet breakup & Holes, bridges, ligaments \\
+S05 & Injection and container filling & Thin filament, detached drop \\
 \bottomrule
 \end{tabularx}
 \end{table*}
 
-\subsection{Measurements and comparison scope}
-Geometry processing and saving, $T_g$, are recorded separately from Karma rendering, $T_r$. Within a matched batch, total downstream time is $T=T_g+T_r$; it excludes upstream simulation. Storage comparisons use disk cache sizes. The S01--S03 compressed \texttt{.bgeo.sc} measurements were supplementary runs, while their cited rendering times come from the original timing batches. Their provenance is retained rather than treating the two batches as one newly timed pipeline.
+\subsection{Evaluation metrics}
+We evaluate surface configurations using processing time, rendering time, disk storage, and geometric and image comparisons. Geometry processing and cache writing are recorded as $T_g$, and Karma rendering as $T_r$. Within a matched batch, total downstream time is $T=T_g+T_r$. Disk usage is measured from the saved geometry caches. For S01--S03, storage measurements use supplementary compressed \texttt{.bgeo.sc} caches, and rendering measurements use the original timing batches.
 
-Geometric measurements sample polygon positions against a reference SDF in the scenes where those measurements exist. Image comparisons use frame-paired differences, SSIM or MAE, selected regions, and author inspection of relevant structures. Image similarity is treated as a measure of difference, not as a stand-alone quality score. Polygon-to-SDF distances are directional and may miss a reference component absent from the polygon mesh.
-
-Hardware participation varies by batch. The same Karma XPU setting does not establish identical device use. The results are interpreted within paired experiments, and cross-scene absolute seconds are not used to infer hardware speedup. Most timings are single recorded measurements. Peak RAM and VRAM, repeated-run confidence intervals, and a participant preference study were not collected.
+Geometric comparisons evaluate sampled polygon-surface positions against a reference SDF. Image comparisons combine frame-paired differences, structural similarity (SSIM) or mean absolute error (MAE), local image crops, and visual inspection of liquid structures. Together, these measurements characterize differences in surface detail and rendered appearance, while timings and cache sizes quantify the associated computational and storage costs.
