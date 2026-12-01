@@ -18,6 +18,19 @@ S05 & Injection and container filling & Thin filament, detached drop \\
 \end{tabularx}
 \end{table*}
 
+\subsection{Experimental pipeline}
+Figure~\ref{fig:pipeline} shows the S04 node network as an example of the experimental pipeline. Two inlet branches define the liquid sources, and an inlet-velocity wrangle sets their motion before the NB-FLIP solve. The simulated liquid passes through Fluid Compress and is written to the shared \texttt{original\_water} File Cache. This cached sequence provides a common input for all surface-reconstruction variants.
+
+The cache feeds PFS branches that generate polygon meshes at Adaptivity 0, 0.005, and 0.020, together with a surface VDB. Each branch saves its reconstructed geometry to a separate cache. The two VDB gradient-interpolation methods use the same surface VDB cache. The resulting surfaces are rendered in Karma under matched camera, material, and lighting settings for each comparison. Image inspection, processing and rendering times, and cache sizes then connect the visible differences to their computational and storage costs.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\linewidth]{s04_pipeline.png}
+\caption{Example experimental pipeline in Houdini, shown for S04. A shared NB-FLIP simulation cache feeds three polygon reconstructions with different Adaptivity values and a surface VDB reconstruction. Each branch saves a separate surface cache for subsequent rendering and comparison.}
+\label{fig:pipeline}
+\Description{A Houdini node network connects two liquid inlets and a velocity wrangle to a FLIP solver, Fluid Compress, and a shared simulation cache. The cache branches into three polygon reconstructions and one VDB reconstruction, each followed by a File Cache and an output node.}
+\end{figure*}
+
 \subsection{Evaluation metrics}
 We evaluate surface configurations using processing time, rendering time, disk storage, and geometric and image comparisons. Geometry processing and cache writing are recorded as $T_g$, and Karma rendering as $T_r$. Within a matched batch, total downstream time is $T=T_g+T_r$. Disk usage is measured from the saved geometry caches. For S01--S03, storage measurements use supplementary compressed \texttt{.bgeo.sc} caches, and rendering measurements use the original timing batches.
 
