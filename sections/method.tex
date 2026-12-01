@@ -1,6 +1,8 @@
 \section{Experimental Method}
-\subsection{Scenes and variables}
-The experiments vary output representation, Voxel Scale, polygon Adaptivity, and VDB interpolation method. Paired comparisons use the same source simulation and corresponding scene frame, camera, material, and lighting, except when a diagnostic explicitly changes one of those controls. The five experimental scenes are summarized in Table~\ref{tab:scenes}. The implementation targets Houdini 21; the archived work uses Houdini 21.0.440 and the PFS template recorded in the handoff.
+We investigate how surface representation and reconstruction settings affect visible liquid structures and production cost. The experiments follow a common sequence: prepare a simulation cache, generate alternative surface configurations, render matched comparisons, and evaluate the resulting geometry, images, timings, and storage requirements.
+
+\subsection{Scene design}
+The five scenes in Table~\ref{tab:scenes} cover contrasting liquid structures, including splashes, rounded accumulated surfaces, curved sheets, jet breakup, and filling flows. This variation allows the comparisons to examine broad surface regions as well as thin connections, small droplets, and changes in highlights. The experiments use Houdini 21.0.440 and its Particle Fluid Surface (PFS) workflow for surface reconstruction.
 
 \begin{table*}[t]
 \centering\small
@@ -31,7 +33,16 @@ The cache feeds PFS branches that generate polygon meshes at Adaptivity 0, 0.005
 \Description{A Houdini node network connects two liquid inlets and a velocity wrangle to a FLIP solver, Fluid Compress, and a shared simulation cache. The cache branches into three polygon reconstructions and one VDB reconstruction, each followed by a File Cache and an output node.}
 \end{figure*}
 
-\subsection{Evaluation metrics}
-We evaluate surface configurations using processing time, rendering time, disk storage, and geometric and image comparisons. Geometry processing and cache writing are recorded as $T_g$, and Karma rendering as $T_r$. Within a matched batch, total downstream time is $T=T_g+T_r$. Disk usage is measured from the saved geometry caches. For S01--S03, storage measurements use supplementary compressed \texttt{.bgeo.sc} caches, and rendering measurements use the original timing batches.
+\subsection{Comparison design and controls}
+The comparisons address four factors. Representation comparisons pair a surface VDB with a polygon output at the same Voxel Scale. Resolution comparisons change Voxel Scale while retaining the chosen output type and its other settings. Adaptivity comparisons vary the polygon extraction tolerance at a fixed reconstruction scale. Interpolation comparisons render an unchanged VDB cache with Karma methods 0 and 1. The tested PFS settings include Voxel Scales of 0.50, 0.75, 1.00, and 1.25, and polygon Adaptivity values of 0, 0.005, and 0.020, used in scene-specific pairs.
 
-Geometric comparisons evaluate sampled polygon-surface positions against a reference SDF. Image comparisons combine frame-paired differences, structural similarity (SSIM) or mean absolute error (MAE), local image crops, and visual inspection of liquid structures. Together, these measurements characterize differences in surface detail and rendered appearance, while timings and cache sizes quantify the associated computational and storage costs.
+Within each pair, the simulation input, effective particle separation, remaining surfacing and filtering controls, camera, material, illumination, image resolution, and render sampling settings are held fixed. Images are paired by their original scene frame. This design connects each comparison to a defined change in representation, reconstruction, or rendering.
+
+Targeted diagnostics then investigate the causes of salient appearance differences. A selected surface cache is reused while an individual rendering control, such as environment-map content or ray bias, is changed. Further tests examine surface normals and container connections to distinguish shading changes from changes in the geometry delivered to the renderer.
+
+\subsection{Evaluation metrics}
+Visual evaluation examines overall silhouettes, sheet continuity, filament thickness, detached droplets, and highlight structure in rendered views and matched local crops. Frame-paired image comparisons use structural similarity (SSIM) and mean absolute error (MAE) over the liquid region and selected detail regions. MAE is computed from decoded RGB values on a 0--255 scale. These image measurements describe the magnitude and spatial distribution of appearance differences alongside the inspection of specific liquid features.
+
+The geometric checks in S01 and S02 sample positions on the polygon surface and query the reference signed distance field (SDF) at those positions. S01 uses the SDF at each tested reconstruction scale, while S02 uses the Voxel Scale 0.75 SDF as a fixed reference. Absolute SDF values measure the sampled deviations from the reference surface and are summarized per frame by their mean and 95th percentile. Distances are expressed in scene units and normalized by the reference voxel size. Polygon counts and active VDB voxel counts provide additional descriptions of output complexity.
+
+Geometry processing and cache writing are recorded as $T_g$, and Karma rendering as $T_r$. Within a matched batch, total downstream time is $T=T_g+T_r$. Disk usage is measured from the saved geometry caches for the compared outputs. For S01--S03, storage measurements use supplementary compressed \texttt{.bgeo.sc} caches, and rendering measurements use the original timing batches. Configurations are assessed jointly by the visible structures they retain and the processing, rendering, and storage costs required to produce the corresponding images.
