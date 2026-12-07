@@ -2,7 +2,7 @@
 We investigate how surface representation and reconstruction settings affect visible liquid structures and production cost. The experiments follow a common sequence: prepare a simulation cache, generate alternative surface configurations, render matched comparisons, and evaluate the resulting geometry, images, timings, and storage requirements.
 
 \subsection{Scene design}
-The five scenes in Table~\ref{tab:scenes} cover contrasting liquid structures, including splashes, rounded accumulated surfaces, curved sheets, jet breakup, and filling flows. This variation allows the comparisons to examine broad surface regions as well as thin connections, small droplets, and changes in highlights. The experiments use Houdini 21.0.440 and its Particle Fluid Surface (PFS) workflow for surface reconstruction.
+Table~\ref{tab:scenes} lists the five scenes reconstructed with Particle Fluid Surface (PFS) in Houdini 21.0.440. The first four span distinct features of interest, from broad curved sheets to isolated droplets. In the fifth, liquid collects in a cup and spills over the rim. Viscosity solving was disabled for this simulation. The same ten-frame shot served first for a visual comparison and later for controlled checks on the cause of the observed sheet-edge differences.
 
 \begin{table*}[t]
 \centering\small
@@ -15,7 +15,7 @@ S01 & Character-induced splashing & Sheets, threads, droplets \\
 S02 & Viscous pouring and accumulation & Rounded surfaces, highlights \\
 S03 & Overflow and curved liquid sheet & Sheet boundaries, bends \\
 S04 & Impinging-jet breakup & Holes, bridges, ligaments \\
-S05 & Injection and container filling & Thin filament, detached drop \\
+S05 & Injection and container filling & Overflowing edges, openings, droplets \\
 \bottomrule
 \end{tabularx}
 \end{table*}
@@ -23,7 +23,7 @@ S05 & Injection and container filling & Thin filament, detached drop \\
 \subsection{Experimental pipeline}
 Figure~\ref{fig:pipeline} shows the S04 node network as an example of the experimental pipeline. Two inlet branches define the liquid sources, and an inlet-velocity wrangle sets their motion before the NB-FLIP solve. The simulated liquid passes through Fluid Compress and is written to the shared \texttt{original\_water} File Cache. This cached sequence provides a common input for all surface-reconstruction variants.
 
-The cache feeds PFS branches that generate polygon meshes at Adaptivity 0, 0.005, and 0.020, together with a surface VDB. Each branch saves its reconstructed geometry to a separate cache. The two VDB gradient-interpolation methods use the same surface VDB cache. The resulting surfaces are rendered in Karma under matched camera, material, and lighting settings for each comparison. Image inspection, processing and rendering times, and cache sizes then connect the visible differences to their computational and storage costs.
+In S04, the jet sheets and ligaments studied by \citet{chen2013} motivated a shot with frequent changes of curvature and connectivity. We use the shot to test mesh simplification. The cache feeds PFS branches that generate polygon meshes at Adaptivity 0, 0.005, and 0.020, together with a surface VDB. Each branch saves its reconstructed geometry to a separate cache. The two VDB gradient-interpolation methods use the same surface VDB cache. The resulting surfaces are rendered in Karma under matched camera, material, and lighting settings for each comparison.
 
 \begin{figure*}[t]
 \centering
@@ -34,15 +34,18 @@ The cache feeds PFS branches that generate polygon meshes at Adaptivity 0, 0.005
 \end{figure*}
 
 \subsection{Comparison design and controls}
-The comparisons address four factors. Representation comparisons pair a surface VDB with a polygon output at the same Voxel Scale. Resolution comparisons change Voxel Scale while retaining the chosen output type and its other settings. Adaptivity comparisons vary the polygon extraction tolerance at a fixed reconstruction scale. Interpolation comparisons render an unchanged VDB cache with Karma methods 0 and 1. The tested PFS settings include Voxel Scales of 0.50, 0.75, 1.00, and 1.25, and polygon Adaptivity values of 0, 0.005, and 0.020, used in scene-specific pairs.
+The comparisons address four factors. Representation comparisons pair a surface VDB with a polygon output at the same Voxel Scale. Resolution comparisons change Voxel Scale while retaining the output type and its other settings. Adaptivity comparisons vary the polygon extraction tolerance at a fixed reconstruction scale. Interpolation comparisons render an unchanged VDB cache with Karma methods 0 and 1. S01--S04 use scene-specific subsets of Voxel Scales 0.50, 0.75, 1.00, and 1.25 and polygon Adaptivities up to 0.020.
 
-Within each pair, the simulation input, effective particle separation, remaining surfacing and filtering controls, camera, material, illumination, image resolution, and render sampling settings are held fixed. Images are paired by their original scene frame. This design connects each comparison to a defined change in representation, reconstruction, or rendering.
+Within a matched comparison we retain the simulation cache, camera, material, illumination, resolution, and sampling settings and align the images by scene frame. We also check whether the representations retain the same part of the surface. In S05 the original polygon and VDB branches handled the outer sheet differently despite sharing the input simulation and nominal voxel size. We report the subsequent mask control separately from the initial visual ratings.
 
 Targeted diagnostics then investigate the causes of salient appearance differences. A selected surface cache is reused while an individual rendering control, such as environment-map content or ray bias, is changed. Further tests examine surface normals and container connections to distinguish shading changes from changes in the geometry delivered to the renderer.
+
+\paragraph{Cup-filling evaluation.}
+Before viewing the formal S05 clips, we recorded a three-configuration shortlist based on S01--S04 and the input at frame 68. We rendered 16 configurations (10 polygon, 6 direct VDB) for frames 71--80 at $1280\times1280$ and 24 fps. The tested Voxel Scales span 0.25--2.00, and polygon Adaptivity spans 0--0.100. One observer who had built the scene first watched the clips under anonymous identifiers, with settings and costs hidden, then inspected matching frames. The observer recorded shot acceptability, visible detail, and whether lower openings could be tracked. We distinguish the initial ratings from a correction and preference ordering supplied after the configurations were revealed. The later mask and collision tests were made with their identities known.
 
 \subsection{Evaluation metrics}
 Visual evaluation examines overall silhouettes, sheet continuity, filament thickness, detached droplets, and highlight structure in rendered views and matched local crops. Frame-paired image comparisons use structural similarity (SSIM) and mean absolute error (MAE) over the liquid region and selected detail regions. MAE is computed from decoded RGB values on a 0--255 scale. These image measurements describe the magnitude and spatial distribution of appearance differences alongside the inspection of specific liquid features.
 
 The geometric checks in S01 and S02 sample positions on the polygon surface and query the reference signed distance field (SDF) at those positions. S01 uses the SDF at each tested reconstruction scale, while S02 uses the Voxel Scale 0.75 SDF as a fixed reference. Absolute SDF values measure the sampled deviations from the reference surface and are summarized per frame by their mean and 95th percentile. Distances are expressed in scene units and normalized by the reference voxel size. Polygon counts and active VDB voxel counts provide additional descriptions of output complexity.
 
-Geometry processing and cache writing are recorded as $T_g$, and Karma rendering as $T_r$. Within a matched batch, total downstream time is $T=T_g+T_r$. Disk usage is measured from the saved geometry caches for the compared outputs. For S01--S03, storage measurements use supplementary compressed \texttt{.bgeo.sc} caches, and rendering measurements use the original timing batches. Configurations are assessed jointly by the visible structures they retain and the processing, rendering, and storage costs required to produce the corresponding images.
+Geometry processing and cache writing are recorded as $T_g$, and Karma rendering as $T_r$. Within a matched batch, total downstream time is $T=T_g+T_r$. Disk usage is measured from the saved geometry caches. For S01--S03, storage measurements use supplementary compressed \texttt{.bgeo.sc} caches, and rendering times come from the original render batches. We compare timings within each shot. Device conditions changed between batches: for example, the retained S03 frame-80 render confirms participation of both the RTX 3060 Laptop GPU and the Embree CPU device after OptiX was enabled.

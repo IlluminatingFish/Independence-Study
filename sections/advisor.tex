@@ -1,3 +1,41 @@
 \section{Houdini Surface Advisor}
-% Reserved for our collaborator: advisor design, implementation, and experimental results.
-% Leave this section empty during other paper revisions unless explicitly requested.
+The Advisor helps an artist choose Voxel Scale and Adaptivity for a polygon surface. The artist selects a cached NB-FLIP simulation, a PFS template, and a frame. The template supplies the filtering, container, and collision settings for every candidate. The artist may also limit the trial budget, specify time or storage limits, or mark a region of interest in the shot.
+
+\begin{enumerate}
+\item \textbf{Choose parameters to try.} Measurements from S01--S05 guide the first round. The Advisor gives more weight to cases with similar input grids and, when available, similar projected voxel sizes in the camera view. The default round includes one fine reference (Scale 0.25, Adaptivity 0), two settings with favorable historical results, two settings that previously gained visual detail or saved storage, and two sampled settings that explore other parameter combinations. One additional trial can refine a choice after the first results arrive.
+\item \textbf{Render and inspect the shot.} Each candidate is reconstructed and rendered in Karma with the same camera, material, and lighting. The Advisor verifies the rendered object and cache binding, measures time and cache size, and compares each image with the fine reference. It uses the liquid matte to check whether visible droplets, connections, or openings disappear, and the rendered image to locate changes in brightness or edge appearance. A resolved feature loss fails the check even when overall luminance SSIM is high. For comparable images with reliable mattes, SSIM below 0.30 also fails. An otherwise uncertain result enters the lower passing tier if SSIM is at least 0.30 and either Scale is at most 1.00 or SSIM exceeds 0.38. These cutoffs were chosen during development on S05. A valid fine reference enters the higher tier by construction.
+\item \textbf{Select among the passing candidates.} \emph{Cost} minimizes measured reconstruction plus rendering time, with cache size breaking time ties. \emph{Detail} selects the highest available visual tier within the artist's limits and uses the same cost rule within that tier. \emph{Balanced} selects a higher tier when it costs at most 15\% more than Cost in both time and storage by default. Otherwise it shares the Cost choice. The artist can inspect the previews and create a PFS node and output cache for the chosen setting.
+\end{enumerate}
+
+\subsection{Operation on the cup-filling shot}
+We ran the complete procedure separately on three S05 frames, starting from the simulation cache and rendering eight candidates each time (Table~\ref{tab:advisor-frames}). On all three frames, only the fine reference reached the higher tier, and selecting it exceeded the Balanced allowance. On frame 80, the fastest passing configuration came from the sampled candidates.
+
+\begin{table}[t]
+\centering\small
+\caption{Separate searches on three frames of the same S05 shot. Pass counts are automated judgments. Times are measured for the selected candidate on that frame. Cost and Balanced selected the same configuration in each search. Detail selected Scale 0.25, Adaptivity 0 throughout.}
+\label{tab:advisor-frames}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}rrlrr@{}}
+\toprule
+Frame & Passed & \multicolumn{2}{c}{Cost and Balanced} & Detail \\
+\cmidrule(lr){3-4}
+ & of 8 & Scale / Adaptivity & Time (s) & Time (s) \\
+\midrule
+71 & 5 & 0.75 / 0.005 & 22.9 & 35.9 \\
+79 & 7 & 0.75 / 0 & 27.3 & 42.3 \\
+80 & 7 & 0.9713 / 0.0528 & 26.7 & 65.7 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Frame 71 illustrates why the local check matters (Figure~\ref{fig:advisor-opening}). Scale 0.37203 with Adaptivity 0 ranked second among the eight images by SSIM (0.681). A 1,577-pixel opening at the lower left of the fine reference had no matching opening in the candidate's liquid matte, so the Advisor excluded it. The fastest passing candidate, Scale 0.75 with Adaptivity 0.005, retained the opening and scored 0.488 by SSIM.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{s05_advisor_opening.png}
+\caption{S05 at frame 71. The box locates the opening in the hanging sheet. Matched enlargements show the rendered surface (top) and the liquid matte (bottom, white denotes liquid). From left to right the crops show the fine reference, the candidate ranked second by SSIM, and the Cost choice. The opening closes in the middle candidate and remains visible in the Cost choice.}
+\label{fig:advisor-opening}
+\Description{A full view locates the lower-left opening. In the three matte crops a black hole interrupts the white liquid in the first and third crops. The middle crop is filled.}
+\end{figure*}
+
+The eight trials together took 226, 282, and 304 seconds of reconstruction and rendering on frames 71, 79, and 80, respectively. These are sums of trial times. The table reports only the cost of producing each selected frame. S05 contributed both historical evidence and development judgments, so these runs document behavior on a familiar shot.

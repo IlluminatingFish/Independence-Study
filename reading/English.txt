@@ -1,0 +1,198 @@
+Surface Representation and Parameter Selection for Narrow-Band FLIP Fluids
+A Comparative Study and a Houdini Advisor
+Yuhan Li
+Department of Computer Science, Rutgers University
+
+Abstract
+
+How much geometric detail does a rendered liquid shot need? We compare polygon meshes and directly rendered VDB level sets reconstructed from narrow-band FLIP simulations in Houdini. Across five scenes, we examine which sheets, droplets, and highlights remain visible as reconstruction settings change, and measure processing time, rendering time, and cache size. In a colliding-jet shot, adaptive meshing removed 45.2% of the polygons at frame 60 while preserving the principal folds and ligaments visible in the sequence. In a cup-filling shot, an observer initially preferred the fuller sheet rendered from a VDB. Removing a clipping mask from the polygon extraction restored the visible sheet edge and gave a similar appearance in 260 seconds of processing and rendering over ten frames, compared with 514 seconds for direct VDB rendering. These results motivate a Polygon Surface Advisor that proposes reconstruction settings from previous measurements, renders candidates in the current shot, and combines local image checks with measured costs. Three frame-level runs illustrate how it selects candidates. Its benefit to users selecting settings for a new shot remains to be measured.
+
+1. Introduction
+
+Liquid simulation plays an important role in visual effects and computer animation, where splashes, flowing streams, and liquid breakup produce complex and rapidly changing shapes (Ferstl et al., 2016; Yu and Turk, 2013). Representing thin sheets, filaments, and small droplets while maintaining practical computational and storage costs is a recurring challenge (Yu and Turk, 2013; Museth, 2013). Narrow-band FLIP (NB-FLIP) is a hybrid particle–grid simulation method that uses particles near the liquid surface and a grid representation of the interior to reduce particle counts and computational cost while retaining surface detail (Ferstl et al., 2016). For a given NB-FLIP simulation, the liquid surface can be represented implicitly as a signed distance field stored in VDB or explicitly as a polygon mesh (SideFX, n.d.-b). We focus on this pair because it represents two established routes from reconstructed fluid data to rendered surfaces: retaining a sparse implicit field or extracting an explicit mesh (Museth, 2013; SideFX, n.d.-b). Both are native outputs of Houdini's particle-surfacing workflow, allowing their visual and computational trade-offs to be compared using the same simulation input and shared reconstruction settings (SideFX, n.d.-b). The choice of representation and reconstruction settings can affect visible detail, processing and rendering time, and cache size. These trade-offs motivate an analysis of the respective advantages of VDB and polygon surfaces across different fluid scenarios.
+
+We first compare reconstruction settings in four scenarios: character-induced splashing, viscous pouring, an overflowing sheet, and impinging jets. Using Houdini's Particle Fluid Surface (PFS) workflow, we vary reconstruction resolution, polygon adaptivity, and VDB gradient interpolation. A fifth scene, a stream filling a cup, gives us a way to examine a practical selection problem. Can a small shortlist based on the first four scenes offer settings an observer will accept for this shot? We compare the shortlist with 16 rendered configurations, then investigate why two representations of the same flow appear to retain different amounts of liquid near the cup.
+
+The comparisons motivate a narrower search for the Advisor. Polygon meshes retained the main visible structures at lower cost in several shots, while the preferred reconstruction scale and degree of mesh simplification varied. The Houdini Surface Advisor therefore searches those two polygon parameters. It uses historical measurements to decide what to try, renders candidates under the user's camera, material, and lighting, and offers choices for cost, detail, and a balance of the two. We trace its decisions on three frames of the cup-filling shot. The cup data were available when developing these rules.
+
+This work makes two contributions.
+
+1. We report shot-level evidence on the cost and appearance of polygon and direct VDB surfaces, including controls that isolate the effects of illumination, ray bias, and surface clipping.
+
+2. We implement a Houdini Advisor that combines evidence from prior shots with local checks on actual renders and the measured cost of each polygon configuration.
+
+2. Technical Background
+
+2.1 Liquid simulation and surface reconstruction in computer graphics
+
+Liquid animation in computer graphics must describe both the motion of a fluid and the evolving boundary that determines its appearance. Grid-based (Eulerian) methods store quantities such as velocity and pressure at fixed spatial locations, while particle-based (Lagrangian) methods follow samples moving with the flow. Hybrid methods combine these strengths: in FLIP, particles carry motion information and a background grid supports pressure solves and boundary conditions (Zhu and Bridson, 2005). Narrow-band FLIP concentrates particles near the liquid boundary and represents the interior on a grid, reducing the particle work needed for larger liquid volumes (Ferstl et al., 2016).
+
+Producing a coherent surface from these samples introduces a separate reconstruction problem. Irregular spacing can cause bumps or gaps, while smoothing that removes particle-scale noise can also erase thin sheets, filaments, and small droplets. Yu and Turk (2013) address this balance using anisotropic kernels aligned and scaled to the local particle distribution. Their approach illustrates why the reconstruction model matters alongside simulation resolution: the same particle data can yield different surface smoothness and feature retention. Surface reconstruction therefore connects the simulated motion to the geometry and shading cues that viewers observe.
+
+2.2 VDB and polygon surface representations
+
+Implicit fields and explicit meshes are two established ways to represent reconstructed surfaces. A signed distance field (SDF) assigns a signed distance to the liquid boundary and defines the surface by its zero level set. VDB stores such fields in a sparse hierarchy, compactly representing uniform regions while allocating detailed samples where needed (Museth, 2013). This structure supports complex, changing liquid shapes and avoids the cost of densely sampling the entire enclosing volume. Direct level-set rendering also avoids mesh extraction, although it still requires field traversal and gradient evaluation; both the stored sampling resolution and the renderer affect its cost and appearance (Museth, 2013; SideFX, n.d.-a).
+
+A polygon mesh instead stores an explicit boundary through vertices and faces. Isosurface extraction algorithms, exemplified by Marching Cubes (Lorensen and Cline, 1987), convert a sampled scalar field into geometry that conventional surface renderers can process. Meshes offer direct control over geometric complexity: reducing the face count can produce lighter geometry, while dense tessellation can represent more local variation. Extraction introduces an additional approximation to the reconstructed field, however, and the required geometry can grow substantially for intricate surfaces (Lorensen and Cline, 1987). Coarsening therefore has to preserve the structures and silhouettes important to the image.
+
+The two representations therefore place different demands on storage and computation. VDB retains volumetric samples and their spatial organization; polygons retain boundary geometry and connectivity. Their relative efficiency depends on surface complexity, sampling density, extraction settings, and rendering implementation. This makes the implicit–explicit comparison relevant to production choices about visible detail, processing effort, and storage, with the preferred configuration depending on the shot.
+
+2.3 Houdini workflow and parameter selection
+
+Houdini's Particle Fluid Surface (PFS) workflow connects these representations through a common reconstruction stage. It constructs and filters a surface field from simulation particles, can incorporate the compressed interior surface used with narrow-band caches, and outputs either a surface VDB or an extracted polygon mesh (SideFX, n.d.-b). This shared stage supports comparisons with matched inputs and reconstruction controls. Filtering and boundary controls also matter: smoothing can remove small features, while collision and container regions can change which surface portions reach the output (SideFX, n.d.-b).
+
+Reconstruction and mesh extraction expose different controls. With effective input particle separation p and Voxel Scale s, the reconstruction voxel size is normally h=ps. Smaller voxels sample the surface more finely and generally increase processing and storage demands. For polygon output, Adaptivity sets the tolerance of the extracted mesh: larger values tend to generate fewer, larger faces with a looser fit to the field (SideFX, n.d.-b). These settings jointly determine how much of the reconstructed detail reaches the output geometry.
+
+Rendering adds another layer of choices. For directly rendered level sets, Karma's KARMA_LEVELSET_METHOD selects linear (0) or cubic (1) interpolation for gradient computation; cubic interpolation can produce a smoother appearance at increased rendering cost (SideFX, n.d.-a). This setting changes gradient evaluation during rendering, whereas Voxel Scale and Adaptivity change field sampling and mesh extraction, respectively.
+
+Parameter selection is consequently central to an effective liquid-rendering workflow. A useful configuration must preserve the details visible from the intended camera while keeping reconstruction, rendering, and caching practical. Increasing numerical resolution alone does not establish a better image: candidate surfaces need to be inspected under consistent camera, material, and lighting conditions, alongside their measured costs.
+
+3. Experimental Method
+
+We investigate how surface representation and reconstruction settings affect visible liquid structures and production cost. The experiments follow a common sequence: prepare a simulation cache, generate alternative surface configurations, render matched comparisons, and evaluate the resulting geometry, images, timings, and storage requirements.
+
+3.1 Scene design
+
+Table 1 lists the five scenes reconstructed with Particle Fluid Surface (PFS) in Houdini 21.0.440. The first four span distinct features of interest, from broad curved sheets to isolated droplets. In the fifth, liquid collects in a cup and spills over the rim. Viscosity solving was disabled for this simulation. The same ten-frame shot served first for a visual comparison and later for controlled checks on the cause of the observed sheet-edge differences.
+
+Table 1. Overview of the five experimental scenes.
+Scene | Content | Main structures
+S01 | Character-induced splashing | Sheets, threads, droplets
+S02 | Viscous pouring and accumulation | Rounded surfaces, highlights
+S03 | Overflow and curved liquid sheet | Sheet boundaries, bends
+S04 | Impinging-jet breakup | Holes, bridges, ligaments
+S05 | Injection and container filling | Overflowing edges, openings, droplets
+
+3.2 Experimental pipeline
+
+Figure 1 shows the S04 node network as an example of the experimental pipeline. Two inlet branches define the liquid sources, and an inlet-velocity wrangle sets their motion before the NB-FLIP solve. The simulated liquid passes through Fluid Compress and is written to the shared original_water File Cache. This cached sequence provides a common input for all surface-reconstruction variants.
+
+In S04, the jet sheets and ligaments studied by Chen et al. (2013) motivated a shot with frequent changes of curvature and connectivity. We use the shot to test mesh simplification. The cache feeds PFS branches that generate polygon meshes at Adaptivity 0, 0.005, and 0.020, together with a surface VDB. Each branch saves its reconstructed geometry to a separate cache. The two VDB gradient-interpolation methods use the same surface VDB cache. The resulting surfaces are rendered in Karma under matched camera, material, and lighting settings for each comparison.
+
+Figure 1. Example experimental pipeline in Houdini, shown for S04. A shared NB-FLIP simulation cache feeds three polygon reconstructions with different Adaptivity values and a surface VDB reconstruction. Each branch saves a separate surface cache for subsequent rendering and comparison.
+Image: ../figures/s04_pipeline.png
+
+3.3 Comparison design and controls
+
+The comparisons address four factors. Representation comparisons pair a surface VDB with a polygon output at the same Voxel Scale. Resolution comparisons change Voxel Scale while retaining the output type and its other settings. Adaptivity comparisons vary the polygon extraction tolerance at a fixed reconstruction scale. Interpolation comparisons render an unchanged VDB cache with Karma methods 0 and 1. S01–S04 use scene-specific subsets of Voxel Scales 0.50, 0.75, 1.00, and 1.25 and polygon Adaptivities up to 0.020.
+
+Within a matched comparison we retain the simulation cache, camera, material, illumination, resolution, and sampling settings and align the images by scene frame. We also check whether the representations retain the same part of the surface. In S05 the original polygon and VDB branches handled the outer sheet differently despite sharing the input simulation and nominal voxel size. We report the subsequent mask control separately from the initial visual ratings.
+
+Targeted diagnostics then investigate the causes of salient appearance differences. A selected surface cache is reused while an individual rendering control, such as environment-map content or ray bias, is changed. Further tests examine surface normals and container connections to distinguish shading changes from changes in the geometry delivered to the renderer.
+
+Cup-filling evaluation.
+
+Before viewing the formal S05 clips, we recorded a three-configuration shortlist based on S01–S04 and the input at frame 68. We rendered 16 configurations (10 polygon, 6 direct VDB) for frames 71–80 at 1280 × 1280 and 24 fps. The tested Voxel Scales span 0.25–2.00, and polygon Adaptivity spans 0–0.100. One observer who had built the scene first watched the clips under anonymous identifiers, with settings and costs hidden, then inspected matching frames. The observer recorded shot acceptability, visible detail, and whether lower openings could be tracked. We distinguish the initial ratings from a correction and preference ordering supplied after the configurations were revealed. The later mask and collision tests were made with their identities known.
+
+3.4 Evaluation metrics
+
+Visual evaluation examines overall silhouettes, sheet continuity, filament thickness, detached droplets, and highlight structure in rendered views and matched local crops. Frame-paired image comparisons use structural similarity (SSIM) and mean absolute error (MAE) over the liquid region and selected detail regions. MAE is computed from decoded RGB values on a 0–255 scale. These image measurements describe the magnitude and spatial distribution of appearance differences alongside the inspection of specific liquid features.
+
+The geometric checks in S01 and S02 sample positions on the polygon surface and query the reference signed distance field (SDF) at those positions. S01 uses the SDF at each tested reconstruction scale, while S02 uses the Voxel Scale 0.75 SDF as a fixed reference. Absolute SDF values measure the sampled deviations from the reference surface and are summarized per frame by their mean and 95th percentile. Distances are expressed in scene units and normalized by the reference voxel size. Polygon counts and active VDB voxel counts provide additional descriptions of output complexity.
+
+Geometry processing and cache writing are recorded as T_g, and Karma rendering as T_r. Within a matched batch, total downstream time is T=T_g+T_r. Disk usage is measured from the saved geometry caches. For S01–S03, storage measurements use supplementary compressed .bgeo.sc caches, and rendering times come from the original render batches. We compare timings within each shot. Device conditions changed between batches: for example, the retained S03 frame-80 render confirms participation of both the RTX 3060 Laptop GPU and the Embree CPU device after OptiX was enabled.
+
+4. Comparative Results
+
+4.1 Surface representation and cost
+
+Table 2 summarizes representative comparisons across S01–S04. At matched reconstruction scales, the tested polygon configurations have lower rendering times and smaller compressed caches than the VDB alternatives. The compared outputs retain similar overall liquid shapes, with local differences in highlights and fine features. In S02, cubic VDB interpolation produces more continuous highlights, illustrating a trade-off between appearance and rendering cost. In S04, Polygon at Scale 1.00 with Adaptivity 0.005 reduces combined geometry processing and rendering time by 39.2% relative to VDB method 1.
+
+Table 2. Representative PFS comparisons within each scene. Polygon uses Adaptivity 0.005. Rendering times are sequence totals; compressed .bgeo.sc sizes for S01–S03 come from supplementary runs. S02–S03 VDB times are listed as method 0 / method 1. S04 uses method 1 and a common Ray Bias of 10⁻⁵.
+Scene | Voxel Scale | Polygon render (s) | VDB render (s) | Polygon cache (MB) | VDB cache (MB)
+S01 | 0.75 | 343 | 566 | 73.1 | 122
+S02 | 0.75 | 344 | 418 / 844 | 4.20 | 7.95
+S03 | 0.75 | 386 | 646 / 741 | 70 | 130
+S04 | 1.00 | 198 | 514 | 642 | 837
+
+4.2 Reconstruction settings and visible detail
+
+In S01, polygon surfaces extracted at Scales 0.75, 1.00, and 1.25 each had a mean absolute SDF value of about 0.021 voxels when sampled against the field at their own scale (Adaptivity 0.005, frames 30–40). S02 used a fixed Scale 0.75 field to ask a different question. Raising Scale from 0.75 to 1.00 at the same Adaptivity increased the mean deviation from 0.0166 to 0.1031 reference voxels across frames 91, 106, and 120. A mesh can closely approximate the surface reconstructed at its own resolution even when coarsening the reconstruction changes the surface.
+
+In S03, the sheet bending over the ledge made changes in reflected and refracted light visible. At Scale 0.75, Polygon at Adaptivity 0.005 and VDB method 1 differed in the bend. Mean SSIM over frames 51–80 was 0.7072 in the curved-sheet crop and 0.7625 in the crop covering the visible liquid. The bright band near the upper edge differed at frames 51 and 76. Inspection of frames 51–53 and 75–77 found no abrupt facet changes unique to Polygon that disrupted the sheet's motion.
+
+In S04, increasing Adaptivity from 0 to 0.020 at Scale 0.75 reduced the frame 60 polygon count by 45.2% while retaining the main folds, ligaments, and droplets visible from the camera. Scale 1.00 retained the main sheets and ligaments, while Scale 0.75 preserved additional tiny droplets. The tested Scale 0.50 configurations incurred greater cost without a clear visual improvement in this shot. Figure 2 shows the corresponding representation comparison at Scale 1.00.
+
+The fastest render and the fastest complete workflow also differed in S04. At Scale 1.00 over frames 51–60, raising Adaptivity from 0.005 to 0.020 shortened rendering from 198 to 186 seconds and reduced the cache from 642 to 459 MB. Geometry processing rose from 312 to 392 seconds in the same runs, bringing the total from 510 to 578 seconds. Both configurations were acceptable for this shot. A storage limit would favor the higher Adaptivity, while a deadline for the whole sequence would favor the lower value.
+
+Figure 2. S04 at Voxel Scale 1.00 and Ray Bias 10⁻⁵. Polygon (Adaptivity 0.005, left) and VDB (method 1, right) retain the main folds and ligaments, with local shading differences.
+Image: ../figures/s04_matched_comparison.png
+
+4.3 Effects of rendering settings
+
+In S02, desaturating the building in the environment map suppressed the red highlight while leaving polygon geometry unchanged (Figure 3). Changing mesh normals or increasing mesh density altered the highlight pattern but left the red patch visible. In S04, reducing Ray Bias from 0.001 to 10⁻⁵ substantially reduced the dark-sheet artifact in direct VDB rendering with the same cached surface.
+
+Figure 3. S02 at frame 118: original render, desaturated environment, modified normals, and denser mesh (left to right). Desaturating the environment suppresses the red highlight without changing the polygon geometry.
+Image: ../figures/s02_red_source.png
+
+4.4 Cup filling, visual preferences, and surface clipping
+
+For S05, we fixed a preliminary three-configuration shortlist using S01–S04 measurements and the frame 68 input. The author then viewed 16 anonymized clips of frames 71–80 at 24 fps, checking the outline of the hanging liquid sheets, the openings between them, and moving highlights. Configuration, cost, and shortlist membership were hidden during scoring. After unblinding, the author corrected one recorded pass because the jagged lower-left edge exceeded the stated threshold and refined the ordering among acceptable clips. The final assessment accepted seven of 16 clips, including two of the three shortlisted configurations. The rejected shortlist entry was Polygon at Scale 1.00 and Adaptivity 0.005.
+
+Of the acceptable shortlist entries, the fastest took 117 seconds in total and the smallest cache occupied 11.6 MB. Across all 16 configurations, Polygon at Scale 0.75 and Adaptivity 0.100 met the same visual threshold in 114 seconds and occupied 5.95 MB. The shortlist therefore cost an extra 3 seconds and 5.65 MB on those respective measures. It also missed both higher visual tiers. The author preferred Polygon at Scale 0.68 and Adaptivity 0.0844 as a compromise (116 seconds, 6.57 MB) and direct VDB method 1 at Scale 0.25 for the most complete-looking sheet. The preference for that compromise was clarified after unblinding.
+
+Follow-up renders tested why the VDB sheet looked fuller. With Scale fixed at 0.25, disabling adaptive meshing still left two thin, pointed edges on the lower-left polygon sheet at frames 79–80 (Q in Figure 4). Turning off the PFS Container option restored the rounded edge (R1). A second mesh extracted directly from the same VDB cache used for rendering (I), with Adaptivity 0 and no conversion mask, matched R1 exactly in a frame-by-frame geometry comparison. In a review with identities visible, the author judged both complete meshes and direct VDB similar in appearance. The direct PFS mesh took 260 seconds in total and occupied 164 MB, compared with 514 seconds and 173 MB for direct VDB. Here the visible advantage originally attributed to VDB arose largely from which part of the surface the polygon conversion retained.
+
+Figure 4. S05 at frame 80 and Scale 0.25. The box in the full frame marks the region shown in the three following crops. Left to right, these show Polygon with the original conversion mask (Q), direct VDB method 1 (I), and Polygon with the Container option disabled (R1). Both meshes use Adaptivity 0. The masked mesh ends in two sharp edges. The unmasked mesh recovers the rounded outline visible in I.
+Image: ../figures/s05_mask_control.png
+
+A separate frame 80 control held the liquid cache and polygon reconstruction settings fixed and refined the cup collision field used by PFS. Reducing the collision voxel edge length from 0.0225 to 0.00375 scene units removed a row of scalloped highlights on the left rim. This change isolated a second source of apparent surface texture in the same shot.
+
+5. Houdini Surface Advisor
+
+The Advisor helps an artist choose Voxel Scale and Adaptivity for a polygon surface. The artist selects a cached NB-FLIP simulation, a PFS template, and a frame. The template supplies the filtering, container, and collision settings for every candidate. The artist may also limit the trial budget, specify time or storage limits, or mark a region of interest in the shot.
+
+1. Choose parameters to try. Measurements from S01–S05 guide the first round. The Advisor gives more weight to cases with similar input grids and, when available, similar projected voxel sizes in the camera view. The default round includes one fine reference (Scale 0.25, Adaptivity 0), two settings with favorable historical results, two settings that previously gained visual detail or saved storage, and two sampled settings that explore other parameter combinations. One additional trial can refine a choice after the first results arrive.
+
+2. Render and inspect the shot. Each candidate is reconstructed and rendered in Karma with the same camera, material, and lighting. The Advisor verifies the rendered object and cache binding, measures time and cache size, and compares each image with the fine reference. It uses the liquid matte to check whether visible droplets, connections, or openings disappear, and the rendered image to locate changes in brightness or edge appearance. A resolved feature loss fails the check even when overall luminance SSIM is high. For comparable images with reliable mattes, SSIM below 0.30 also fails. An otherwise uncertain result enters the lower passing tier if SSIM is at least 0.30 and either Scale is at most 1.00 or SSIM exceeds 0.38. These cutoffs were chosen during development on S05. A valid fine reference enters the higher tier by construction.
+
+3. Select among the passing candidates. Cost minimizes measured reconstruction plus rendering time, with cache size breaking time ties. Detail selects the highest available visual tier within the artist's limits and uses the same cost rule within that tier. Balanced selects a higher tier when it costs at most 15% more than Cost in both time and storage by default. Otherwise it shares the Cost choice. The artist can inspect the previews and create a PFS node and output cache for the chosen setting.
+
+5.1 Operation on the cup-filling shot
+
+We ran the complete procedure separately on three S05 frames, starting from the simulation cache and rendering eight candidates each time (Table 3). On all three frames, only the fine reference reached the higher tier, and selecting it exceeded the Balanced allowance. On frame 80, the fastest passing configuration came from the sampled candidates.
+
+Table 3. Separate searches on three frames of the same S05 shot. Pass counts are automated judgments. Times are measured for the selected candidate on that frame. Cost and Balanced selected the same configuration in each search. Detail selected Scale 0.25, Adaptivity 0 throughout.
+Frame | Passed (of 8) | Cost and Balanced: Scale / Adaptivity | Cost and Balanced: time (s) | Detail: time (s)
+71 | 5 | 0.75 / 0.005 | 22.9 | 35.9
+79 | 7 | 0.75 / 0 | 27.3 | 42.3
+80 | 7 | 0.9713 / 0.0528 | 26.7 | 65.7
+
+Frame 71 illustrates why the local check matters (Figure 5). Scale 0.37203 with Adaptivity 0 ranked second among the eight images by SSIM (0.681). A 1,577-pixel opening at the lower left of the fine reference had no matching opening in the candidate's liquid matte, so the Advisor excluded it. The fastest passing candidate, Scale 0.75 with Adaptivity 0.005, retained the opening and scored 0.488 by SSIM.
+
+Figure 5. S05 at frame 71. The box locates the opening in the hanging sheet. Matched enlargements show the rendered surface (top) and the liquid matte (bottom, white denotes liquid). From left to right the crops show the fine reference, the candidate ranked second by SSIM, and the Cost choice. The opening closes in the middle candidate and remains visible in the Cost choice.
+Image: ../figures/s05_advisor_opening.png
+
+The eight trials together took 226, 282, and 304 seconds of reconstruction and rendering on frames 71, 79, and 80, respectively. These are sums of trial times. The table reports only the cost of producing each selected frame. S05 contributed both historical evidence and development judgments, so these runs document behavior on a familiar shot.
+
+6. Discussion and Limitations
+
+Two choices had different consequences for the shots studied here. Increasing Adaptivity could remove millions of faces while leaving the visible folds and ligaments intact. Increasing Voxel Scale could remove a small droplet before mesh extraction began. Both choices reduced cache size in the jet shot, but the preferred setting depended on whether the shot needed those droplets and whether the limiting resource was time or storage. Likewise, a change in a highlight alone gives little information about its origin. In the cup shot, tests of the extraction mask and the collision field accounted for two effects that were initially visible on the liquid surface. Comparing the same camera view and checking which geometry reached the renderer were essential to interpreting both.
+
+The measurements concern specific shots, materials, and settings in Karma. The SDF measurements describe proximity to a reconstructed surface. They provide no independent measurement of the physical liquid boundary. The anonymous clip assessment involved one observer who had built the scene, and the later mask comparisons were made with the settings visible. The Advisor currently evaluates a selected frame; a pass on that frame leaves motion between frames untested.
+
+User benefit: evaluation pending.
+
+The outstanding question is whether the Advisor saves an artist work while offering at least one setting they would use. A direct test would hold the input, shot requirements, and trial budget fixed on a shot excluded from rule development. The artist would judge the resulting clips with settings and costs hidden. For the Advisor and a stated baseline, such as the artist's usual starting configuration, we would report whether the shortlist contains an accepted option, the time and disk cost of the cheapest accepted option, and the preview work needed to find it. This separates the cost of searching for a configuration from the savings obtained by rendering a sequence with it. We have yet to measure this user benefit.
+
+7. Conclusion
+
+Across the five NB-FLIP scenes, adaptive polygon meshes often retained the shot's principal liquid structures at lower rendering and storage cost than direct VDB. The cup-filling comparison qualified an apparent exception. Once both routes retained the outer sheet, the observer judged their appearance similar and the polygon route completed the sequence in about half the time. Small droplets, local highlights, and the portion of the surface retained by a mask still mattered in individual shots. The Houdini Surface Advisor uses these observations to propose polygon configurations, test them in the intended shot, and present measured alternatives for cost, detail, and a balance of the two. The recorded runs show how it reaches those decisions. Its value relative to an artist's usual selection process remains to be measured.
+
+References
+
+Xiaodong Chen, Dongjun Ma, Vigor Yang, and Stéphane Popinet. 2013. High-Fidelity Simulations of Impinging Jet Atomization. Atomization and Sprays, 23(12), 1079–1101. https://yang.gatech.edu/publications/Journal/AAS%20%282013%2C%20Chen%29.pdf
+
+Florian Ferstl, Ryoichi Ando, Chris Wojtan, Rüdiger Westermann, and Nils Thuerey. 2016. Narrow Band FLIP for Liquid Simulations. Computer Graphics Forum, 35(2), 225–232. https://doi.org/10.1111/cgf.12825
+
+William E. Lorensen and Harvey E. Cline. 1987. Marching Cubes: A High Resolution 3D Surface Construction Algorithm. ACM SIGGRAPH Computer Graphics, 21(4), 163–169. https://doi.org/10.1145/37402.37422
+
+Ken Museth. 2013. VDB: High-Resolution Sparse Volumes with Dynamic Topology. ACM Transactions on Graphics, 32(3), 27:1–27:22. https://doi.org/10.1145/2487228.2487235
+
+SideFX. n.d.-a. Houdini Environment Variables: KARMA_LEVELSET_METHOD. Accessed 29 November 2026. https://www.sidefx.com/docs/houdini/ref/env.html
+
+SideFX. n.d.-b. Particle Fluid Surface: Houdini Documentation. Accessed 29 November 2026. Online documentation may describe a newer release; experimental settings follow the archived Houdini 21 project. https://www.sidefx.com/docs/houdini/nodes/sop/particlefluidsurface.html
+
+Jihun Yu and Greg Turk. 2013. Reconstructing Surfaces of Particle-Based Fluids Using Anisotropic Kernels. ACM Transactions on Graphics, 32(1), 5:1–5:12. https://doi.org/10.1145/2421636.2421641
+
+Yongning Zhu and Robert Bridson. 2005. Animating Sand as a Fluid. ACM Transactions on Graphics, 24(3), 965–972. https://doi.org/10.1145/1073204.1073298

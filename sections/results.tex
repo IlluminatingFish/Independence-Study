@@ -22,7 +22,13 @@ S04 & 1.00 & 198 & 514 & 642 & 837 \\
 \end{table}
 
 \subsection{Reconstruction settings and visible detail}
-Adaptive meshing provides further reductions in geometric complexity. In S04, increasing Adaptivity from 0 to 0.020 at Scale 0.75 reduces the polygon count by 45.2\% in a representative frame while retaining the principal structures visible from the camera. Resolution also affects small features: Scale 1.00 retains the main sheets and ligaments, whereas Scale 0.75 preserves additional tiny droplets. The tested Scale 0.50 configurations incur greater cost without a clear visual improvement in this shot. Figure~\ref{fig:s04} illustrates the corresponding representation comparison at Scale 1.00, showing similar overall structures with local shading differences.
+In S01, polygon surfaces extracted at Scales 0.75, 1.00, and 1.25 each had a mean absolute SDF value of about 0.021 voxels when sampled against the field at their own scale (Adaptivity 0.005, frames 30--40). S02 used a fixed Scale 0.75 field to ask a different question. Raising Scale from 0.75 to 1.00 at the same Adaptivity increased the mean deviation from 0.0166 to 0.1031 reference voxels across frames 91, 106, and 120. A mesh can closely approximate the surface reconstructed at its own resolution even when coarsening the reconstruction changes the surface.
+
+In S03, the sheet bending over the ledge made changes in reflected and refracted light visible. At Scale 0.75, Polygon at Adaptivity 0.005 and VDB method 1 differed in the bend. Mean SSIM over frames 51--80 was 0.7072 in the curved-sheet crop and 0.7625 in the crop covering the visible liquid. The bright band near the upper edge differed at frames 51 and 76. Inspection of frames 51--53 and 75--77 found no abrupt facet changes unique to Polygon that disrupted the sheet's motion.
+
+In S04, increasing Adaptivity from 0 to 0.020 at Scale 0.75 reduced the frame 60 polygon count by 45.2\% while retaining the main folds, ligaments, and droplets visible from the camera. Scale 1.00 retained the main sheets and ligaments, while Scale 0.75 preserved additional tiny droplets. The tested Scale 0.50 configurations incurred greater cost without a clear visual improvement in this shot. Figure~\ref{fig:s04} shows the corresponding representation comparison at Scale 1.00.
+
+The fastest render and the fastest complete workflow also differed in S04. At Scale 1.00 over frames 51--60, raising Adaptivity from 0.005 to 0.020 shortened rendering from 198 to 186 seconds and reduced the cache from 642 to 459 MB. Geometry processing rose from 312 to 392 seconds in the same runs, bringing the total from 510 to 578 seconds. Both configurations were acceptable for this shot. A storage limit would favor the higher Adaptivity, while a deadline for the whole sequence would favor the lower value.
 
 \begin{figure}[t]
 \centering
@@ -33,7 +39,7 @@ Adaptive meshing provides further reductions in geometric complexity. In S04, in
 \end{figure}
 
 \subsection{Effects of rendering settings}
-Rendering settings also affect perceived surface differences. In S02, desaturating the building in the environment map suppresses the red highlight while leaving polygon geometry unchanged (Figure~\ref{fig:environment}). In S04, reducing Ray Bias from 0.001 to $10^{-5}$ substantially reduces the dark-sheet artifact in direct VDB rendering without changing the cached surface. These tests demonstrate the importance of controlling lighting and ray-intersection settings when comparing surface representations.
+In S02, desaturating the building in the environment map suppressed the red highlight while leaving polygon geometry unchanged (Figure~\ref{fig:environment}). Changing mesh normals or increasing mesh density altered the highlight pattern but left the red patch visible. In S04, reducing Ray Bias from 0.001 to $10^{-5}$ substantially reduced the dark-sheet artifact in direct VDB rendering with the same cached surface.
 
 \begin{figure*}[t]
 \centering
@@ -42,3 +48,21 @@ Rendering settings also affect perceived surface differences. In S02, desaturati
 \label{fig:environment}
 \Description{Four views of the same viscous liquid compare the original polygon render, a desaturated environment, modified normals, and a denser projected mesh.}
 \end{figure*}
+
+\subsection{Cup filling, visual preferences, and surface clipping}
+\label{sec:cup-results}
+For S05, we fixed a preliminary three-configuration shortlist using S01--S04 measurements and the frame 68 input. The author then viewed 16 anonymized clips of frames 71--80 at 24 fps, checking the outline of the hanging liquid sheets, the openings between them, and moving highlights. Configuration, cost, and shortlist membership were hidden during scoring. After unblinding, the author corrected one recorded pass because the jagged lower-left edge exceeded the stated threshold and refined the ordering among acceptable clips. The final assessment accepted seven of 16 clips, including two of the three shortlisted configurations. The rejected shortlist entry was Polygon at Scale 1.00 and Adaptivity 0.005.
+
+Of the acceptable shortlist entries, the fastest took 117 seconds in total and the smallest cache occupied 11.6 MB. Across all 16 configurations, Polygon at Scale 0.75 and Adaptivity 0.100 met the same visual threshold in 114 seconds and occupied 5.95 MB. The shortlist therefore cost an extra 3 seconds and 5.65 MB on those respective measures. It also missed both higher visual tiers. The author preferred Polygon at Scale 0.68 and Adaptivity 0.0844 as a compromise (116 seconds, 6.57 MB) and direct VDB method 1 at Scale 0.25 for the most complete-looking sheet. The preference for that compromise was clarified after unblinding.
+
+Follow-up renders tested why the VDB sheet looked fuller. With Scale fixed at 0.25, disabling adaptive meshing still left two thin, pointed edges on the lower-left polygon sheet at frames 79--80 (Q in Figure~\ref{fig:s05-mask}). Turning off the PFS Container option restored the rounded edge (R1). A second mesh extracted directly from the same VDB cache used for rendering (I), with Adaptivity 0 and no conversion mask, matched R1 exactly in a frame-by-frame geometry comparison. In a review with identities visible, the author judged both complete meshes and direct VDB similar in appearance. The direct PFS mesh took 260 seconds in total and occupied 164 MB, compared with 514 seconds and 173 MB for direct VDB. Here the visible advantage originally attributed to VDB arose largely from which part of the surface the polygon conversion retained.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{s05_mask_control.png}
+\caption{S05 at frame 80 and Scale 0.25. The box in the full frame marks the region shown in the three following crops. Left to right, these show Polygon with the original conversion mask (Q), direct VDB method 1 (I), and Polygon with the Container option disabled (R1). Both meshes use Adaptivity 0. The masked mesh ends in two sharp edges. The unmasked mesh recovers the rounded outline visible in I.}
+\label{fig:s05-mask}
+\Description{A full frame locates the lower-left region of the hanging liquid sheet. Three matching crops show two thin edges on the masked mesh and a rounded, continuous edge on both direct VDB and the unmasked mesh.}
+\end{figure*}
+
+A separate frame 80 control held the liquid cache and polygon reconstruction settings fixed and refined the cup collision field used by PFS. Reducing the collision voxel edge length from 0.0225 to 0.00375 scene units removed a row of scalloped highlights on the left rim. This change isolated a second source of apparent surface texture in the same shot.
