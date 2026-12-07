@@ -51,4 +51,12 @@ Frame 71 illustrates why the local check matters (Figure~\ref{fig:advisor-openin
 The eight trials together took 226, 282, and 304 seconds of reconstruction and rendering on frames 71, 79, and 80, respectively. These are sums of trial times. The table reports only the cost of producing each selected frame.
 
 \subsection{Blind evaluation on a held-out dripping shot}
-We tested the Advisor on a sixth NB-FLIP shot at three instants: the last frame with an intact liquid neck (frame 9), the first frame after pinch-off (10), and first contact with the pool (13). One observer rated eight renders per frame in randomized order with settings, costs, and recommendation roles hidden. On frames 9 and 13, the fastest recommendations the observer accepted saved 10.78 and 5.51 seconds, respectively, in reconstruction and rendering relative to the fine reference. At pinch-off, the observer accepted the fine reference selected for Detail.
+We tested the Advisor on a sixth NB-FLIP shot at three instants: the last frame with an intact liquid neck (frame 9), the first frame after pinch-off (10), and first contact with the pool (13). One observer rated eight renders per frame in randomized order with settings, costs, and recommendation roles hidden. On frames 9 and 13, the fastest recommendations the observer accepted saved 10.78 and 5.51 seconds, respectively, in reconstruction and rendering relative to the fine reference. At pinch-off, the observer accepted the fine reference selected for Detail (Figure~\ref{fig:s06-drip}).
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.76\textwidth]{s06_blind_recommendations.png}
+\caption{Blind evaluation on S06. Each panel shows a recommendation the observer accepted for that frame. At each of frames 9 and 13, one configuration filled both the Cost and Balanced roles. At frame 10, the observer accepted the fine reference selected for Detail.}
+\label{fig:s06-drip}
+\Description{Three views of a falling drop in chronological order. It is attached by a narrow neck at frame 9, separated at frame 10, and touching the pool at frame 13.}
+\end{figure*}

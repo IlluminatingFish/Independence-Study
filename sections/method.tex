@@ -21,16 +21,16 @@ S05 & Injection and container filling & Overflowing edges, openings, droplets \\
 \end{table*}
 
 \subsection{Experimental pipeline}
-Figure~\ref{fig:pipeline} shows the S04 node network as an example of the experimental pipeline. Two inlet branches define the liquid sources, and an inlet-velocity wrangle sets their motion before the NB-FLIP solve. The simulated liquid passes through Fluid Compress and is written to the shared \texttt{original\_water} File Cache. This cached sequence provides a common input for all surface-reconstruction variants.
+Figure~\ref{fig:pipeline} shows where the S04 pipeline branches after simulation. Two inlet branches define the liquid sources, and an inlet-velocity wrangle sets their motion before the NB-FLIP solve. The simulated liquid passes through Fluid Compress and is written to the shared \texttt{original\_water} File Cache. This cached sequence provides a common input for all surface-reconstruction variants.
 
 In S04, the jet sheets and ligaments studied by \citet{chen2013} motivated a shot with frequent changes of curvature and connectivity. We use the shot to test mesh simplification. The cache feeds PFS branches that generate polygon meshes at Adaptivity 0, 0.005, and 0.020, together with a surface VDB. Each branch saves its reconstructed geometry to a separate cache. The two VDB gradient-interpolation methods use the same surface VDB cache. The resulting surfaces are rendered in Karma under matched camera, material, and lighting settings for each comparison.
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=\linewidth]{s04_pipeline.png}
-\caption{Example experimental pipeline in Houdini, shown for S04. A shared NB-FLIP simulation cache feeds three polygon reconstructions with different Adaptivity values and a surface VDB reconstruction. Each branch saves a separate surface cache for subsequent rendering and comparison.}
+\includegraphics[width=\linewidth]{s04_surface_branches.png}
+\caption{Surface reconstruction in S04. The shared simulation cache feeds four Particle Fluid Surface branches. From left to right they produce polygon meshes at Adaptivity 0.020, 0, and 0.005, and a surface VDB.}
 \label{fig:pipeline}
-\Description{A Houdini node network connects two liquid inlets and a velocity wrangle to a FLIP solver, Fluid Compress, and a shared simulation cache. The cache branches into three polygon reconstructions and one VDB reconstruction, each followed by a File Cache and an output node.}
+\Description{The Houdini node named original_water fans out to four surface-reconstruction nodes, each connected to its own geometry cache.}
 \end{figure*}
 
 \subsection{Comparison design and controls}

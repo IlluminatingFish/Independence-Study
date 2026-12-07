@@ -65,12 +65,12 @@ S05 | Injection and container filling | Overflowing edges, openings, droplets
 
 3.2 Experimental pipeline
 
-Figure 1 shows the S04 node network as an example of the experimental pipeline. Two inlet branches define the liquid sources, and an inlet-velocity wrangle sets their motion before the NB-FLIP solve. The simulated liquid passes through Fluid Compress and is written to the shared original_water File Cache. This cached sequence provides a common input for all surface-reconstruction variants.
+Figure 1 shows where the S04 pipeline branches after simulation. Two inlet branches define the liquid sources, and an inlet-velocity wrangle sets their motion before the NB-FLIP solve. The simulated liquid passes through Fluid Compress and is written to the shared original_water File Cache. This cached sequence provides a common input for all surface-reconstruction variants.
 
 In S04, the jet sheets and ligaments studied by Chen et al. (2013) motivated a shot with frequent changes of curvature and connectivity. We use the shot to test mesh simplification. The cache feeds PFS branches that generate polygon meshes at Adaptivity 0, 0.005, and 0.020, together with a surface VDB. Each branch saves its reconstructed geometry to a separate cache. The two VDB gradient-interpolation methods use the same surface VDB cache. The resulting surfaces are rendered in Karma under matched camera, material, and lighting settings for each comparison.
 
-Figure 1. Example experimental pipeline in Houdini, shown for S04. A shared NB-FLIP simulation cache feeds three polygon reconstructions with different Adaptivity values and a surface VDB reconstruction. Each branch saves a separate surface cache for subsequent rendering and comparison.
-Image: ../figures/s04_pipeline.png
+Figure 1. Surface reconstruction in S04. The shared simulation cache feeds four Particle Fluid Surface branches. From left to right they produce polygon meshes at Adaptivity 0.020, 0, and 0.005, and a surface VDB.
+Image: ../figures/s04_surface_branches.png
 
 3.3 Comparison design and controls
 
@@ -111,18 +111,18 @@ In S01, polygon surfaces extracted at Scales 0.75, 1.00, and 1.25 each had a mea
 
 In S03, the sheet bending over the ledge made changes in reflected and refracted light visible. At Scale 0.75, Polygon at Adaptivity 0.005 and VDB method 1 differed in the bend. Mean SSIM over frames 51–80 was 0.7072 in the curved-sheet crop and 0.7625 in the crop covering the visible liquid. The bright band near the upper edge differed at frames 51 and 76. Inspection of frames 51–53 and 75–77 found no abrupt facet changes unique to Polygon that disrupted the sheet's motion.
 
-In S04, increasing Adaptivity from 0 to 0.020 at Scale 0.75 reduced the frame 60 polygon count by 45.2% while retaining the main folds, ligaments, and droplets visible from the camera. Scale 1.00 retained the main sheets and ligaments, while Scale 0.75 preserved additional tiny droplets. The tested Scale 0.50 configurations incurred greater cost without a clear visual improvement in this shot. Figure 2 shows the corresponding representation comparison at Scale 1.00.
+In S04, increasing Adaptivity from 0 to 0.020 at Scale 0.75 reduced the frame 60 polygon count by 45.2% (Figure 2). Both meshes preserve the branching outline and detached droplets in the highlighted region. Scale 1.00 retained the main sheets and ligaments, while Scale 0.75 preserved additional tiny droplets. The tested Scale 0.50 configurations incurred greater cost without a clear visual improvement in this shot.
 
 The fastest render and the fastest complete workflow also differed in S04. At Scale 1.00 over frames 51–60, raising Adaptivity from 0.005 to 0.020 shortened rendering from 198 to 186 seconds and reduced the cache from 642 to 459 MB. Geometry processing rose from 312 to 392 seconds in the same runs, bringing the total from 510 to 578 seconds. Both configurations were acceptable for this shot. A storage limit would favor the higher Adaptivity, while a deadline for the whole sequence would favor the lower value.
 
-Figure 2. S04 at Voxel Scale 1.00 and Ray Bias 10⁻⁵. Polygon (Adaptivity 0.005, left) and VDB (method 1, right) retain the main folds and ligaments, with local shading differences.
-Image: ../figures/s04_matched_comparison.png
+Figure 2. Adaptive meshing in the colliding jets (S04, frame 60, Voxel Scale 0.75). Raising Adaptivity from 0 to 0.020 reduced the count from 10.65 to 5.83 million polygons. The matching enlargements show the branching ligaments and detached droplets along the upper-right edge.
+Image: ../figures/s04_adaptivity_comparison.png
 
 4.3 Effects of rendering settings
 
-In S02, desaturating the building in the environment map suppressed the red highlight while leaving polygon geometry unchanged (Figure 3). Changing mesh normals or increasing mesh density altered the highlight pattern but left the red patch visible. In S04, reducing Ray Bias from 0.001 to 10⁻⁵ substantially reduced the dark-sheet artifact in direct VDB rendering with the same cached surface.
+In S02, desaturating only the red building in the environment map suppressed the red highlight while leaving polygon geometry unchanged (Figure 3). Changing mesh normals or increasing mesh density altered the highlight pattern but left the red patch visible. In S04, reducing Ray Bias from 0.001 to 10⁻⁵ substantially reduced the dark-sheet artifact in direct VDB rendering with the same cached surface.
 
-Figure 3. S02 at frame 118: original render, desaturated environment, modified normals, and denser mesh (left to right). Desaturating the environment suppresses the red highlight without changing the polygon geometry.
+Figure 3. Red reflection on the liquid pile (S02, frame 118). The panels show the original polygon render, the result of desaturating the red building in the environment map, normals taken from the reference SDF, and a denser mesh projected onto that SDF (left to right). The arrows mark the same reflection, which stays red in both mesh controls.
 Image: ../figures/s02_red_source.png
 
 4.4 Cup filling, visual preferences, and surface clipping
@@ -172,7 +172,10 @@ The eight trials together took 226, 282, and 304 seconds of reconstruction and r
 
 5.2 Blind evaluation on a held-out dripping shot
 
-We tested the Advisor on a sixth NB-FLIP shot at three instants: the last frame with an intact liquid neck (frame 9), the first frame after pinch-off (10), and first contact with the pool (13). One observer rated eight renders per frame in randomized order with settings, costs, and recommendation roles hidden. On frames 9 and 13, the fastest recommendations the observer accepted saved 10.78 and 5.51 seconds, respectively, in reconstruction and rendering relative to the fine reference. At pinch-off, the observer accepted the fine reference selected for Detail.
+We tested the Advisor on a sixth NB-FLIP shot at three instants: the last frame with an intact liquid neck (frame 9), the first frame after pinch-off (10), and first contact with the pool (13). One observer rated eight renders per frame in randomized order with settings, costs, and recommendation roles hidden. On frames 9 and 13, the fastest recommendations the observer accepted saved 10.78 and 5.51 seconds, respectively, in reconstruction and rendering relative to the fine reference. At pinch-off, the observer accepted the fine reference selected for Detail (Figure 7).
+
+Figure 7. Blind evaluation on S06. Each panel shows a recommendation the observer accepted for that frame. At each of frames 9 and 13, one configuration filled both the Cost and Balanced roles. At frame 10, the observer accepted the fine reference selected for Detail.
+Image: ../figures/s06_blind_recommendations.png
 
 6. Discussion and Limitations
 

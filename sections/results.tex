@@ -26,27 +26,27 @@ In S01, polygon surfaces extracted at Scales 0.75, 1.00, and 1.25 each had a mea
 
 In S03, the sheet bending over the ledge made changes in reflected and refracted light visible. At Scale 0.75, Polygon at Adaptivity 0.005 and VDB method 1 differed in the bend. Mean SSIM over frames 51--80 was 0.7072 in the curved-sheet crop and 0.7625 in the crop covering the visible liquid. The bright band near the upper edge differed at frames 51 and 76. Inspection of frames 51--53 and 75--77 found no abrupt facet changes unique to Polygon that disrupted the sheet's motion.
 
-In S04, increasing Adaptivity from 0 to 0.020 at Scale 0.75 reduced the frame 60 polygon count by 45.2\% while retaining the main folds, ligaments, and droplets visible from the camera. Scale 1.00 retained the main sheets and ligaments, while Scale 0.75 preserved additional tiny droplets. The tested Scale 0.50 configurations incurred greater cost without a clear visual improvement in this shot. Figure~\ref{fig:s04} shows the corresponding representation comparison at Scale 1.00.
+In S04, increasing Adaptivity from 0 to 0.020 at Scale 0.75 reduced the frame 60 polygon count by 45.2\% (Figure~\ref{fig:s04}). Both meshes preserve the branching outline and detached droplets in the highlighted region. Scale 1.00 retained the main sheets and ligaments, while Scale 0.75 preserved additional tiny droplets. The tested Scale 0.50 configurations incurred greater cost without a clear visual improvement in this shot.
 
 The fastest render and the fastest complete workflow also differed in S04. At Scale 1.00 over frames 51--60, raising Adaptivity from 0.005 to 0.020 shortened rendering from 198 to 186 seconds and reduced the cache from 642 to 459 MB. Geometry processing rose from 312 to 392 seconds in the same runs, bringing the total from 510 to 578 seconds. Both configurations were acceptable for this shot. A storage limit would favor the higher Adaptivity, while a deadline for the whole sequence would favor the lower value.
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=\linewidth]{s04_matched_comparison.png}
-\caption{S04 at Voxel Scale 1.00 and Ray Bias $10^{-5}$. Polygon (Adaptivity 0.005, left) and VDB (method 1, right) retain the main folds and ligaments, with local shading differences.}
+\includegraphics[width=\linewidth]{s04_adaptivity_comparison.png}
+\caption{Adaptive meshing in the colliding jets (S04, frame 60, Voxel Scale 0.75). Raising Adaptivity from 0 to 0.020 reduced the count from 10.65 to 5.83 million polygons. The matching enlargements show the branching ligaments and detached droplets along the upper-right edge.}
 \label{fig:s04}
-\Description{Two columns compare Polygon and directly rendered VDB at matched settings. Full views of the impinging jets appear above matching crops of the central folds.}
+\Description{Two full renders show the same jet breakup. Boxes mark the upper-right region enlarged below each render. Thin strands fork around openings, with detached drops beyond them, in both versions.}
 \end{figure}
 
 \subsection{Effects of rendering settings}
-In S02, desaturating the building in the environment map suppressed the red highlight while leaving polygon geometry unchanged (Figure~\ref{fig:environment}). Changing mesh normals or increasing mesh density altered the highlight pattern but left the red patch visible. In S04, reducing Ray Bias from 0.001 to $10^{-5}$ substantially reduced the dark-sheet artifact in direct VDB rendering with the same cached surface.
+In S02, desaturating only the red building in the environment map suppressed the red highlight while leaving polygon geometry unchanged (Figure~\ref{fig:environment}). Changing mesh normals or increasing mesh density altered the highlight pattern but left the red patch visible. In S04, reducing Ray Bias from 0.001 to $10^{-5}$ substantially reduced the dark-sheet artifact in direct VDB rendering with the same cached surface.
 
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\linewidth]{s02_red_source.png}
-\caption{S02 at frame 118: original render, desaturated environment, modified normals, and denser mesh (left to right). Desaturating the environment suppresses the red highlight without changing the polygon geometry.}
+\caption{Red reflection on the liquid pile (S02, frame 118). The panels show the original polygon render, the result of desaturating the red building in the environment map, normals taken from the reference SDF, and a denser mesh projected onto that SDF (left to right). The arrows mark the same reflection, which stays red in both mesh controls.}
 \label{fig:environment}
-\Description{Four views of the same viscous liquid compare the original polygon render, a desaturated environment, modified normals, and a denser projected mesh.}
+\Description{Four matching crops show a bright reflection on the pile. The marked patch is red in the first, third, and fourth images and nearly colorless in the second.}
 \end{figure*}
 
 \subsection{Cup filling, visual preferences, and surface clipping}
