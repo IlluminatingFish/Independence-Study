@@ -3,7 +3,7 @@
 <title>Houdini Surface Advisor: method overview</title>
 <desc>Historical evidence and the current shot guide a two-parameter candidate search.
 Each candidate is reconstructed by PFS and rendered in Karma. Visual acceptance
-and measured time and cache size jointly determine eligibility. Eligible candidates
+and measured reconstruction plus rendering time and cache size jointly determine eligibility. Eligible candidates
 are selected for Cost, Detail, and Balanced. All graphics and sample points are schematic.</desc>
 <defs>
  <marker id="arrow" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="8"
@@ -138,14 +138,14 @@ are selected for Cost, Detail, and Balanced. All graphics and sample points are 
 <rect x="1280" y="326" width="57" height="40" rx="20" fill="white" stroke="#b8524d" stroke-width="1.8"/>
 <text x="1308.5" y="353" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="600" text-anchor="middle" fill="#b8524d">Fail</text>
 <rect x="1061" y="432" width="292" height="154" rx="12" fill="#fbfcfd" stroke="#e3eaee" stroke-width="1.8"/>
-<circle cx="1136" cy="485" r="25" fill="white" stroke="#197b72" stroke-width="2.8"/>
-<path d="M1136 469.5 V485 L1147.0 491.0" fill="none" stroke="#197b72" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M1245.0 465 V504 C1245.0 515.34 1299.0 515.34 1299.0 504 V465" fill="#eef4f6" stroke="#60747f" stroke-width="2.4"/>
-<path d="M1245.0 477.87 C1245.0 489.21 1299.0 489.21 1299.0 477.87" fill="none" stroke="#60747f" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M1245.0 490.74 C1245.0 502.08 1299.0 502.08 1299.0 490.74" fill="none" stroke="#60747f" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-<ellipse cx="1272" cy="465" rx="27.0" ry="7.5600000000000005" fill="#eef4f6" stroke="#60747f" stroke-width="2.4"/>
-<text x="1136" y="553" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="400" text-anchor="middle" fill="#60747f">Time</text>
-<text x="1272" y="553" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="400" text-anchor="middle" fill="#60747f">Cache</text>
+<circle cx="1098" cy="475" r="21" fill="white" stroke="#197b72" stroke-width="2.8"/>
+<path d="M1098 462 V475 L1108 480" fill="none" stroke="#197b72" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1135" y="471" font-family="Arial, Helvetica, sans-serif" font-size="25" fill="#60747f">Reconstruction</text>
+<text x="1135" y="500" font-family="Arial, Helvetica, sans-serif" font-size="25" fill="#60747f">+ rendering time</text>
+<path d="M1076 533 V562 C1076 572 1120 572 1120 562 V533" fill="#eef4f6" stroke="#60747f" stroke-width="2.4"/>
+<path d="M1076 543 C1076 553 1120 553 1120 543 M1076 553 C1076 563 1120 563 1120 553" fill="none" stroke="#60747f" stroke-width="2" stroke-linecap="round"/>
+<ellipse cx="1098" cy="533" rx="22" ry="6.2" fill="#eef4f6" stroke="#60747f" stroke-width="2.4"/>
+<text x="1135" y="557" font-family="Arial, Helvetica, sans-serif" font-size="25" fill="#60747f">Cache size</text>
 <path d="M1122 368 V414 H1375 V347 H1404" fill="none" stroke="#60747f" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
 <path d="M1223 368 V414" fill="none" stroke="#60747f" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
 <path d="M1308 368 V395" fill="none" stroke="#b8524d" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>

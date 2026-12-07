@@ -1,25 +1,25 @@
 \section{Comparative Results}
 \subsection{Surface representation and cost}
-Table~\ref{tab:representation} summarizes representative comparisons across S01--S04. At matched reconstruction scales, the tested polygon configurations have lower rendering times and smaller compressed caches than the VDB alternatives. The compared outputs retain similar overall liquid shapes, with local differences in highlights and fine features. In S02, cubic VDB interpolation produces more continuous highlights, illustrating a trade-off between appearance and rendering cost. In S04, Polygon at Scale 1.00 with Adaptivity 0.005 reduces combined geometry processing and rendering time by 39.2\% relative to VDB method 1.
+At matched reconstruction scales, the polygon configurations in Table~\ref{tab:representation} took less time to reconstruct and render and used less cache space in all four shots. The outputs retained similar overall liquid shapes, with local differences in highlights and fine features. In S02, cubic VDB interpolation produced more continuous highlights at a higher rendering cost. In S04, reconstructing and rendering frames 51--60 took 510 seconds for Polygon and 839 seconds for VDB method 1, a 39.2\% saving for Polygon.
 
-\begin{table}[htbp]
+\begin{table*}[t]
 \centering\small
 \setlength{\tabcolsep}{3pt}
-\caption{Representative PFS comparisons within each scene. Polygon uses Adaptivity 0.005. Rendering times are sequence totals; compressed \texttt{.bgeo.sc} sizes for S01--S03 come from supplementary runs. S02--S03 VDB times are listed as method 0 / method 1. S04 uses method 1 and a common Ray Bias of $10^{-5}$.}
+\caption{Sequence costs at matched Voxel Scale. Polygon uses Adaptivity 0.005. Reconstruction includes writing the geometry cache. Paired VDB times show method 0 / method 1, which share one reconstruction. S04 uses method 1 with the same Ray Bias ($10^{-5}$) for both outputs. Compressed \texttt{.bgeo.sc} sizes for S01--S03 come from supplementary runs.}
 \label{tab:representation}
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lcr*{8}{r}@{}}
 \toprule
- & & \multicolumn{2}{c}{Render time (s)} & \multicolumn{2}{c}{Cache (MB)} \\
-\cmidrule(lr){3-4}\cmidrule(lr){5-6}
-Scene & Scale & Polygon & VDB & Polygon & VDB \\
+ & & & \multicolumn{2}{c}{Reconstruction (s)} & \multicolumn{2}{c}{Rendering (s)} & \multicolumn{2}{c}{\textbf{Reconstruction + rendering (s)}} & \multicolumn{2}{c}{Cache size (MB)} \\
+\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}\cmidrule(l){10-11}
+Scene & Frames & Scale & Polygon & VDB & Polygon & VDB & Polygon & VDB & Polygon & VDB \\
 \midrule
-S01 & 0.75 & 343 & 566 & 73.1 & 122 \\
-S02 & 0.75 & 344 & 418 / 844 & 4.20 & 7.95 \\
-S03 & 0.75 & 386 & 646 / 741 & 70 & 130 \\
-S04 & 1.00 & 198 & 514 & 642 & 837 \\
+S01 & 30--40  & 0.75 &  83 &  83 & 343 & 566       & 426 & 649       & 73.1 & 122 \\
+S02 & 91--120 & 0.75 &   6 &   6 & 344 & 418 / 844 & 350 & 424 / 850 & 4.20 & 7.95 \\
+S03 & 51--80  & 0.75 &  44 &  44 & 386 & 646 / 741 & 430 & 690 / 785 & 70   & 130 \\
+S04 & 51--60  & 1.00 & 312 & 325 & 198 & 514       & 510 & 839       & 642  & 837 \\
 \bottomrule
 \end{tabular*}
-\end{table}
+\end{table*}
 
 \subsection{Reconstruction settings and visible detail}
 In S01, polygon surfaces extracted at Scales 0.75, 1.00, and 1.25 each had a mean absolute SDF value of about 0.021 voxels when sampled against the field at their own scale (Adaptivity 0.005, frames 30--40). S02 used a fixed Scale 0.75 field to ask a different question. Raising Scale from 0.75 to 1.00 at the same Adaptivity increased the mean deviation from 0.0166 to 0.1031 reference voxels across frames 91, 106, and 120. A mesh can closely approximate the surface reconstructed at its own resolution even when coarsening the reconstruction changes the surface.

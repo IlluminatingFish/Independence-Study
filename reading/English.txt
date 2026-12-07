@@ -90,20 +90,20 @@ Visual evaluation examines overall silhouettes, sheet continuity, filament thick
 
 The geometric checks in S01 and S02 sample positions on the polygon surface and query the reference signed distance field (SDF) at those positions. S01 uses the SDF at each tested reconstruction scale, while S02 uses the Voxel Scale 0.75 SDF as a fixed reference. Absolute SDF values measure the sampled deviations from the reference surface and are summarized per frame by their mean and 95th percentile. Distances are expressed in scene units and normalized by the reference voxel size. Polygon counts and active VDB voxel counts provide additional descriptions of output complexity.
 
-Geometry processing and cache writing are recorded as T_g, and Karma rendering as T_r. Within a matched batch, total downstream time is T=T_g+T_r. Disk usage is measured from the saved geometry caches. For S01–S03, storage measurements use supplementary compressed .bgeo.sc caches, and rendering times come from the original render batches. We compare timings within each shot. Device conditions changed between batches: for example, the retained S03 frame-80 render confirms participation of both the RTX 3060 Laptop GPU and the Embree CPU device after OptiX was enabled.
+We measure reconstruction time T_g from geometry processing through cache writing and record Karma rendering time T_r separately. Their sum T=T_g+T_r gives the reconstruction and rendering time for the same frame range. In S01–S03, both times come from the original experimental batches. The reported disk usage comes from supplementary compressed .bgeo.sc caches. We compare timings within each shot because device conditions changed between batches. For example, the retained S03 frame-80 render confirms participation of both the RTX 3060 Laptop GPU and the Embree CPU device after OptiX was enabled.
 
 4. Comparative Results
 
 4.1 Surface representation and cost
 
-Table 2 summarizes representative comparisons across S01–S04. At matched reconstruction scales, the tested polygon configurations have lower rendering times and smaller compressed caches than the VDB alternatives. The compared outputs retain similar overall liquid shapes, with local differences in highlights and fine features. In S02, cubic VDB interpolation produces more continuous highlights, illustrating a trade-off between appearance and rendering cost. In S04, Polygon at Scale 1.00 with Adaptivity 0.005 reduces combined geometry processing and rendering time by 39.2% relative to VDB method 1.
+At matched reconstruction scales, the polygon configurations in Table 2 took less time to reconstruct and render and used less cache space in all four shots. The outputs retained similar overall liquid shapes, with local differences in highlights and fine features. In S02, cubic VDB interpolation produced more continuous highlights at a higher rendering cost. In S04, reconstructing and rendering frames 51–60 took 510 seconds for Polygon and 839 seconds for VDB method 1, a 39.2% saving for Polygon.
 
-Table 2. Representative PFS comparisons within each scene. Polygon uses Adaptivity 0.005. Rendering times are sequence totals; compressed .bgeo.sc sizes for S01–S03 come from supplementary runs. S02–S03 VDB times are listed as method 0 / method 1. S04 uses method 1 and a common Ray Bias of 10⁻⁵.
-Scene | Voxel Scale | Polygon render (s) | VDB render (s) | Polygon cache (MB) | VDB cache (MB)
-S01 | 0.75 | 343 | 566 | 73.1 | 122
-S02 | 0.75 | 344 | 418 / 844 | 4.20 | 7.95
-S03 | 0.75 | 386 | 646 / 741 | 70 | 130
-S04 | 1.00 | 198 | 514 | 642 | 837
+Table 2. Sequence costs at matched Voxel Scale. Polygon uses Adaptivity 0.005. Reconstruction includes writing the geometry cache. Paired VDB times show method 0 / method 1, which share one reconstruction. S04 uses method 1 with the same Ray Bias (10⁻⁵) for both outputs. Compressed .bgeo.sc sizes for S01–S03 come from supplementary runs.
+Scene | Frames | Scale | Reconstruction (s), Polygon | VDB | Rendering (s), Polygon | VDB | Reconstruction + rendering (s), Polygon | VDB | Cache size (MB), Polygon | VDB
+S01 | 30–40 | 0.75 | 83 | 83 | 343 | 566 | 426 | 649 | 73.1 | 122
+S02 | 91–120 | 0.75 | 6 | 6 | 344 | 418 / 844 | 350 | 424 / 850 | 4.20 | 7.95
+S03 | 51–80 | 0.75 | 44 | 44 | 386 | 646 / 741 | 430 | 690 / 785 | 70 | 130
+S04 | 51–60 | 1.00 | 312 | 325 | 198 | 514 | 510 | 839 | 642 | 837
 
 4.2 Reconstruction settings and visible detail
 
@@ -144,7 +144,7 @@ Selecting fluid-surface parameters requires balancing visible detail against rec
 
 Figure 5 summarizes the pipeline, which proceeds from candidate generation to surface reconstruction and rendering, visual assessment, and recommendation. Starting from a simulation cache, it produces candidate surfaces under a common reconstruction template and renders them with consistent camera, material, and lighting settings. Local image checks and measured processing, rendering, and storage costs then determine the recommended configurations, which are presented with previews and can be applied in the working Houdini scene.
 
-Figure 5. Houdini Surface Advisor workflow. (a) Historical experiments, the current simulation cache, and shot conditions guide the search. (b) Candidates combine a fine reference, historically promising configurations, and exploratory samples in the Voxel Scale–Adaptivity parameter space. (c) Each candidate is reconstructed with PFS and rendered in Karma under consistent camera, material, and lighting settings. (d) Rendered images and liquid mattes are compared with the fine reference, while reconstruction-plus-rendering time and cache size are recorded. Visual checks distinguish Tier 2, the highest passing tier; Tier 1, which allows local appearance differences; and Fail, which denotes rejection. (e) Among eligible candidates, Cost minimizes total time, Detail favors the highest visual tier, and Balanced permits a higher tier when both time and storage are at most 115% of the Cost configuration by default. The output parameters s* and a* denote the selected Voxel Scale and Adaptivity, respectively. Parameter points and surface icons are schematic.
+Figure 5. Houdini Surface Advisor workflow. Multiple roles may select the same Voxel Scale–Adaptivity pair (s*, a*). Candidates with uncertain visual assessments remain available for inspection.
 Image: ../figures/advisor_workflow.png
 
 1. Historical evidence and candidate generation. The search draws on historical fluid-surface experiments, including reconstruction settings, visual assessments, processing and rendering times, and cache sizes. It focuses on Voxel Scale, which controls reconstruction resolution, and Adaptivity, which controls mesh simplification. Candidates combine historically promising settings with sampled alternatives. Experiments with similar input grids and, when available, similar projected voxel sizes receive greater weight. A fine reference (Scale 0.25, Adaptivity 0 by default) provides a common basis for image comparison. Initial results can guide an additional trial.
