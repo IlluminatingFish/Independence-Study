@@ -140,12 +140,14 @@ A separate frame 80 control held the liquid cache and polygon reconstruction set
 
 5. Houdini Surface Advisor
 
-The Advisor helps an artist choose Voxel Scale and Adaptivity for a polygon surface. The artist selects a cached NB-FLIP simulation, a PFS template, and a frame. The template supplies the filtering, container, and collision settings for every candidate. The artist may also limit the trial budget, specify time or storage limits, or mark a region of interest in the shot. Figure 5 summarizes the workflow.
+Selecting fluid-surface parameters requires balancing visible detail against reconstruction time, rendering time, and storage. These trade-offs depend on the shot, so suitable settings are difficult to determine from parameter values alone and often require repeated reconstruction and rendering. We present a Houdini Surface Advisor that combines historical experimental evidence with automatic evaluation of candidate renders to guide this selection. The system searches polygon reconstruction settings and presents alternatives for cost, detail, and a balance of the two.
+
+Figure 5 summarizes the pipeline, which proceeds from candidate generation to surface reconstruction and rendering, visual assessment, and recommendation. Starting from a simulation cache, it produces candidate surfaces under a common reconstruction template and renders them with consistent camera, material, and lighting settings. Local image checks and measured processing, rendering, and storage costs then determine the recommended configurations, which are presented with previews and can be applied in the working Houdini scene.
 
 Figure 5. Polygon parameter selection for one shot. The dashed arrow indicates an optional follow-up trial. Total time includes reconstruction and rendering. A configuration can fill more than one role.
 Image: ../figures/advisor_workflow.png
 
-1. Choose parameters to try. Historical measurements guide the first round. The Advisor gives more weight to cases with similar input grids and, when available, similar projected voxel sizes in the camera view. The default round includes one fine reference (Scale 0.25, Adaptivity 0), two settings with favorable historical results, two settings that previously gained visual detail or saved storage, and two sampled settings that explore other parameter combinations. One additional trial can refine a choice after the first results arrive.
+1. Historical evidence and candidate generation. The search draws on historical fluid-surface experiments, including reconstruction settings, visual assessments, processing and rendering times, and cache sizes. It focuses on Voxel Scale, which controls reconstruction resolution, and Adaptivity, which controls mesh simplification. Candidates combine historically promising settings with sampled alternatives. Experiments with similar input grids and, when available, similar projected voxel sizes receive greater weight. A fine reference (Scale 0.25, Adaptivity 0 by default) provides a common basis for image comparison. Initial results can guide an additional trial.
 
 2. Render and inspect the shot. Each candidate is reconstructed and rendered in Karma with the same camera, material, and lighting. The Advisor verifies the rendered object and cache binding, measures time and cache size, and compares each image with the fine reference. It uses the liquid matte to check whether visible droplets, connections, or openings disappear, and the rendered image to locate changes in brightness or edge appearance. A resolved feature loss fails the check even when overall luminance SSIM is high. For comparable images with reliable mattes, SSIM below 0.30 also fails. An otherwise uncertain result enters the lower passing tier if SSIM is at least 0.30 and either Scale is at most 1.00 or SSIM exceeds 0.38. These cutoffs were chosen during development on S05. A valid fine reference enters the higher tier by construction.
 
@@ -167,6 +169,8 @@ Figure 6. S05 at frame 71. The box locates the opening in the hanging sheet. Mat
 Image: ../figures/s05_advisor_opening.png
 
 The eight trials together took 226, 282, and 304 seconds of reconstruction and rendering on frames 71, 79, and 80, respectively. These are sums of trial times. The table reports only the cost of producing each selected frame. S05 contributed both historical evidence and development judgments, so these runs document behavior on a familiar shot.
+
+Together, these experiments demonstrate that the Advisor can detect local feature loss and use visual assessments and measured costs to recommend surface parameters for the tested shot.
 
 6. Discussion and Limitations
 
