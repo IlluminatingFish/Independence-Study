@@ -5,11 +5,11 @@ At matched reconstruction scales, the polygon configurations in Table~\ref{tab:r
 \begin{table*}[t]
 \centering\small
 \setlength{\tabcolsep}{3pt}
-\caption{Sequence costs at matched Voxel Scale. Polygon uses Adaptivity 0.005. Reconstruction includes writing the geometry cache. Paired VDB times show method 0 / method 1, which share one reconstruction. S04 uses method 1 with the same Ray Bias ($10^{-5}$) for both outputs. Compressed \texttt{.bgeo.sc} sizes for S01--S03 come from supplementary runs.}
+\caption{Sequence costs at matched Voxel Scale. Polygon uses Adaptivity 0.005. Total includes reconstruction (with cache writing) and rendering. Paired VDB times show method 0 / method 1, which share one reconstruction. S04 uses method 1 with the same Ray Bias ($10^{-5}$) for both outputs. Compressed \texttt{.bgeo.sc} sizes for S01--S03 come from supplementary runs.}
 \label{tab:representation}
 \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lcr*{8}{r}@{}}
 \toprule
- & & & \multicolumn{2}{c}{Reconstruction (s)} & \multicolumn{2}{c}{Rendering (s)} & \multicolumn{2}{c}{\textbf{Reconstruction + rendering (s)}} & \multicolumn{2}{c}{Cache size (MB)} \\
+ & & & \multicolumn{2}{c}{Reconstruction (s)} & \multicolumn{2}{c}{Rendering (s)} & \multicolumn{2}{c}{\textbf{Total (s)}} & \multicolumn{2}{c}{Cache size (MB)} \\
 \cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}\cmidrule(l){10-11}
 Scene & Frames & Scale & Polygon & VDB & Polygon & VDB & Polygon & VDB & Polygon & VDB \\
 \midrule

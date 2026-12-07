@@ -6,7 +6,7 @@ Figure~\ref{fig:advisor-workflow} summarizes the pipeline, which proceeds from c
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{advisor_workflow.pdf}
-\caption{Houdini Surface Advisor workflow. Multiple roles may select the same Voxel Scale--Adaptivity pair $(s^*,a^*)$. Candidates with uncertain visual assessments remain available for inspection.}
+\caption{The Houdini Surface Advisor renders candidate polygon settings in the current shot and compares each render and its liquid matte with a fine reference. Passing candidates are ranked for Cost, Detail, and Balanced using their visual tier, total reconstruction and rendering time, and cache size. Multiple roles may select the same configuration. Uncertain candidates remain available for inspection.}
 \label{fig:advisor-workflow}
 \Description{Five stages run from left to right. Historical records and the current cache and shot feed a parameter-space diagram containing a fine reference, historical candidates, and exploratory samples. Each candidate passes through PFS reconstruction and Karma rendering. Assessment combines visual checks with the time spent on both stages and the size of the saved cache. Tier 2 and Tier 1 candidates proceed to role selection. Failed candidates stop. Three cards show the selected parameters for Cost, Detail, and Balanced.}
 \end{figure*}

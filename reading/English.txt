@@ -98,8 +98,8 @@ We measure reconstruction time T_g from geometry processing through cache writin
 
 At matched reconstruction scales, the polygon configurations in Table 2 took less time to reconstruct and render and used less cache space in all four shots. The outputs retained similar overall liquid shapes, with local differences in highlights and fine features. In S02, cubic VDB interpolation produced more continuous highlights at a higher rendering cost. In S04, reconstructing and rendering frames 51–60 took 510 seconds for Polygon and 839 seconds for VDB method 1, a 39.2% saving for Polygon.
 
-Table 2. Sequence costs at matched Voxel Scale. Polygon uses Adaptivity 0.005. Reconstruction includes writing the geometry cache. Paired VDB times show method 0 / method 1, which share one reconstruction. S04 uses method 1 with the same Ray Bias (10⁻⁵) for both outputs. Compressed .bgeo.sc sizes for S01–S03 come from supplementary runs.
-Scene | Frames | Scale | Reconstruction (s), Polygon | VDB | Rendering (s), Polygon | VDB | Reconstruction + rendering (s), Polygon | VDB | Cache size (MB), Polygon | VDB
+Table 2. Sequence costs at matched Voxel Scale. Polygon uses Adaptivity 0.005. Total includes reconstruction (with cache writing) and rendering. Paired VDB times show method 0 / method 1, which share one reconstruction. S04 uses method 1 with the same Ray Bias (10⁻⁵) for both outputs. Compressed .bgeo.sc sizes for S01–S03 come from supplementary runs.
+Scene | Frames | Scale | Reconstruction (s), Polygon | VDB | Rendering (s), Polygon | VDB | Total (s), Polygon | VDB | Cache size (MB), Polygon | VDB
 S01 | 30–40 | 0.75 | 83 | 83 | 343 | 566 | 426 | 649 | 73.1 | 122
 S02 | 91–120 | 0.75 | 6 | 6 | 344 | 418 / 844 | 350 | 424 / 850 | 4.20 | 7.95
 S03 | 51–80 | 0.75 | 44 | 44 | 386 | 646 / 741 | 430 | 690 / 785 | 70 | 130
@@ -144,7 +144,7 @@ Selecting fluid-surface parameters requires balancing visible detail against rec
 
 Figure 5 summarizes the pipeline, which proceeds from candidate generation to surface reconstruction and rendering, visual assessment, and recommendation. Starting from a simulation cache, it produces candidate surfaces under a common reconstruction template and renders them with consistent camera, material, and lighting settings. Local image checks and measured processing, rendering, and storage costs then determine the recommended configurations, which are presented with previews and can be applied in the working Houdini scene.
 
-Figure 5. Houdini Surface Advisor workflow. Multiple roles may select the same Voxel Scale–Adaptivity pair (s*, a*). Candidates with uncertain visual assessments remain available for inspection.
+Figure 5. The Houdini Surface Advisor renders candidate polygon settings in the current shot and compares each render and its liquid matte with a fine reference. Passing candidates are ranked for Cost, Detail, and Balanced using their visual tier, total reconstruction and rendering time, and cache size. Multiple roles may select the same configuration. Uncertain candidates remain available for inspection.
 Image: ../figures/advisor_workflow.png
 
 1. Historical evidence and candidate generation. The search draws on historical fluid-surface experiments, including reconstruction settings, visual assessments, processing and rendering times, and cache sizes. It focuses on Voxel Scale, which controls reconstruction resolution, and Adaptivity, which controls mesh simplification. Candidates combine historically promising settings with sampled alternatives. Experiments with similar input grids and, when available, similar projected voxel sizes receive greater weight. A fine reference (Scale 0.25, Adaptivity 0 by default) provides a common basis for image comparison. Initial results can guide an additional trial.
