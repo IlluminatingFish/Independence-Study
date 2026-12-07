@@ -63,13 +63,13 @@ S05 | 液流注入并填充容器 | 溢流边缘、开口、液滴
 
 实验流程
 
-下图展示了 S04 在模拟完成后分出四条表面重建支路的位置。两个入口分支分别定义两股液流的源，在 NB-FLIP 求解前，由入口速度 Wrangle 节点设定它们的运动。模拟输出经过 Fluid Compress 节点，再写入共用的 original_water 文件缓存。这组逐帧缓存是各条表面重建分支的共同输入。
+场景四的两根 Tube 及其 FLIP Boundary 节点定义两股入射液流（图 1）。入口速度 Wrangle 在 NB-FLIP 求解前设置两股液流的速度。求解结果经过 Fluid Compress 后写入共用的 original_water 缓存。因此，比较同一帧时，每条表面重建分支读取的都是同一次碰撞产生的液体。
 
-S04 的设计参考了 Chen 等（2013）对碰撞射流形成液片和液丝的研究。镜头中液面的弯曲程度和连接关系频繁变化，可以用来检验网格简化的效果。模拟缓存连接到四条 PFS 分支，分别生成 Adaptivity 为 0、0.005 和 0.020 的 Polygon 表面，以及一份 Surface VDB。每条分支各自保存重建后的几何。两种 VDB 梯度插值方法共用同一份 Surface VDB 缓存。各组对照均使用一致的相机、材质和灯光设置，在 Karma 中渲染。
+S04 的设计参考了 Chen 等（2013）对碰撞射流形成液片和液丝的研究。镜头中液面的弯曲程度和连接关系频繁变化，可以用来检验网格简化的效果。四条分支各自写出表面缓存，两种 VDB 梯度插值方法共用其中的 VDB 缓存。所有对照都在 Karma 中沿用相同的相机、材质和灯光。
 
-图　S04 的表面重建。四条 Particle Fluid Surface 分支读取同一份模拟缓存。自左向右依次输出 Adaptivity 为 0.020、0、0.005 的 Polygon 网格及一份 Surface VDB。
+图 1　双液柱碰撞的 Houdini 节点网络。两个入口共同驱动一次 NB-FLIP 模拟。共用模拟缓存下方的四条 Particle Fluid Surface 分支，从左至右分别输出 Adaptivity 为 0.020、0、0.005 的 Polygon 网格及一份 Surface VDB。
 
-图像说明：original_water 节点分接四个表面重建节点，每个节点都有独立的几何缓存。
+图像说明：上方是 FLIP Container、左右两根 Tube 和入口速度 Wrangle。求解器通过 Fluid Compress 连接到 original_water 缓存，缓存再分出四条连线，分别通向各自的重建、文件缓存和输出节点。
 
 对照设计与控制条件
 
