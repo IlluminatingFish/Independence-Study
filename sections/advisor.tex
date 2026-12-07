@@ -5,10 +5,10 @@ Figure~\ref{fig:advisor-workflow} summarizes the pipeline, which proceeds from c
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=\textwidth]{advisor_workflow.png}
-\caption{Polygon parameter selection for one shot. The dashed arrow indicates an optional follow-up trial. Total time includes reconstruction and rendering. A configuration can fill more than one role.}
+\includegraphics[width=\textwidth]{advisor_workflow.pdf}
+\caption{Polygon Surface Advisor workflow, illustrated with three candidates from the cup-filling shot at frame 71. (a) The current shot and historical experiments guide candidate generation. (b) Each candidate is reconstructed and rendered under matched conditions; labels give Voxel Scale / Adaptivity, and the displayed crops share the same image region. (c) Liquid mattes expose local structure differences: the reference occupies Tier 2; Candidate 1 closes the reference opening and is rejected; Candidate 2 retains it and reaches Tier 1. The dashed ring marks the missing opening. (d) Eligible candidates are compared using their visual tier and measured costs. Cost minimizes reconstruction-plus-rendering time, Detail favors the highest tier, and Balanced permits a higher tier within a 15\% increase over Cost in both time and storage. Displayed seconds are the selected candidates' complete-frame reconstruction-plus-rendering times. Additional candidates and the optional follow-up trial are omitted from this overview.}
 \label{fig:advisor-workflow}
-\Description{The top row shows how the Advisor proposes settings, renders each in the same shot, and checks the images against a fine reference. The bottom row shows how passing candidates within the budget are selected for Cost, Detail, and Balanced.}
+\Description{A liquid shot and historical data feed three trial render crops. Matching liquid mattes below show an opening in the reference and Candidate 2, but no opening in Candidate 1. Their labels are Tier 2, Fail, and Tier 1. On the right, Detail selects the reference at 35.9 seconds; Cost and Balanced select Candidate 2 at 22.9 seconds.}
 \end{figure*}
 
 \begin{enumerate}
