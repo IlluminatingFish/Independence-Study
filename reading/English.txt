@@ -140,9 +140,12 @@ A separate frame 80 control held the liquid cache and polygon reconstruction set
 
 5. Houdini Surface Advisor
 
-The Advisor helps an artist choose Voxel Scale and Adaptivity for a polygon surface. The artist selects a cached NB-FLIP simulation, a PFS template, and a frame. The template supplies the filtering, container, and collision settings for every candidate. The artist may also limit the trial budget, specify time or storage limits, or mark a region of interest in the shot.
+The Advisor helps an artist choose Voxel Scale and Adaptivity for a polygon surface. The artist selects a cached NB-FLIP simulation, a PFS template, and a frame. The template supplies the filtering, container, and collision settings for every candidate. The artist may also limit the trial budget, specify time or storage limits, or mark a region of interest in the shot. Figure 5 summarizes the workflow.
 
-1. Choose parameters to try. Measurements from S01–S05 guide the first round. The Advisor gives more weight to cases with similar input grids and, when available, similar projected voxel sizes in the camera view. The default round includes one fine reference (Scale 0.25, Adaptivity 0), two settings with favorable historical results, two settings that previously gained visual detail or saved storage, and two sampled settings that explore other parameter combinations. One additional trial can refine a choice after the first results arrive.
+Figure 5. Polygon parameter selection for one shot. The dashed arrow indicates an optional follow-up trial. Total time includes reconstruction and rendering. A configuration can fill more than one role.
+Image: ../figures/advisor_workflow.png
+
+1. Choose parameters to try. Historical measurements guide the first round. The Advisor gives more weight to cases with similar input grids and, when available, similar projected voxel sizes in the camera view. The default round includes one fine reference (Scale 0.25, Adaptivity 0), two settings with favorable historical results, two settings that previously gained visual detail or saved storage, and two sampled settings that explore other parameter combinations. One additional trial can refine a choice after the first results arrive.
 
 2. Render and inspect the shot. Each candidate is reconstructed and rendered in Karma with the same camera, material, and lighting. The Advisor verifies the rendered object and cache binding, measures time and cache size, and compares each image with the fine reference. It uses the liquid matte to check whether visible droplets, connections, or openings disappear, and the rendered image to locate changes in brightness or edge appearance. A resolved feature loss fails the check even when overall luminance SSIM is high. For comparable images with reliable mattes, SSIM below 0.30 also fails. An otherwise uncertain result enters the lower passing tier if SSIM is at least 0.30 and either Scale is at most 1.00 or SSIM exceeds 0.38. These cutoffs were chosen during development on S05. A valid fine reference enters the higher tier by construction.
 
@@ -158,9 +161,9 @@ Frame | Passed (of 8) | Cost and Balanced: Scale / Adaptivity | Cost and Balance
 79 | 7 | 0.75 / 0 | 27.3 | 42.3
 80 | 7 | 0.9713 / 0.0528 | 26.7 | 65.7
 
-Frame 71 illustrates why the local check matters (Figure 5). Scale 0.37203 with Adaptivity 0 ranked second among the eight images by SSIM (0.681). A 1,577-pixel opening at the lower left of the fine reference had no matching opening in the candidate's liquid matte, so the Advisor excluded it. The fastest passing candidate, Scale 0.75 with Adaptivity 0.005, retained the opening and scored 0.488 by SSIM.
+Frame 71 illustrates why the local check matters (Figure 6). Scale 0.37203 with Adaptivity 0 ranked second among the eight images by SSIM (0.681). A 1,577-pixel opening at the lower left of the fine reference had no matching opening in the candidate's liquid matte, so the Advisor excluded it. The fastest passing candidate, Scale 0.75 with Adaptivity 0.005, retained the opening and scored 0.488 by SSIM.
 
-Figure 5. S05 at frame 71. The box locates the opening in the hanging sheet. Matched enlargements show the rendered surface (top) and the liquid matte (bottom, white denotes liquid). From left to right the crops show the fine reference, the candidate ranked second by SSIM, and the Cost choice. The opening closes in the middle candidate and remains visible in the Cost choice.
+Figure 6. S05 at frame 71. The box locates the opening in the hanging sheet. Matched enlargements show the rendered surface (top) and the liquid matte (bottom, white denotes liquid). From left to right the crops show the fine reference, the candidate ranked second by SSIM, and the Cost choice. The opening closes in the middle candidate and remains visible in the Cost choice.
 Image: ../figures/s05_advisor_opening.png
 
 The eight trials together took 226, 282, and 304 seconds of reconstruction and rendering on frames 71, 79, and 80, respectively. These are sums of trial times. The table reports only the cost of producing each selected frame. S05 contributed both historical evidence and development judgments, so these runs document behavior on a familiar shot.
