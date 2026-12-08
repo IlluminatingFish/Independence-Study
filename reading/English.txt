@@ -155,9 +155,9 @@ Image: ../figures/advisor_workflow.png
 
 5.1 Operation on the cup-filling shot
 
-We ran the complete procedure separately on three S05 frames, starting from the simulation cache and rendering eight candidates each time (Table 3). On all three frames, only the fine reference reached the higher tier, and selecting it exceeded the Balanced allowance. On frame 80, the fastest passing configuration came from the sampled candidates.
+After the 16-configuration comparison, we increased the number of segments around the cup wall from 96 to 480 and reran the fluid simulation. Using this cache with the PFS Container mask disabled, the Advisor tested eight candidates independently on each of three frames (Table 3). On all three frames, only the fine reference reached the higher tier, and selecting it exceeded the Balanced allowance. On frame 80, the fastest passing configuration came from the sampled candidates.
 
-Table 3. Separate searches on three frames of the same S05 shot. Times are measured for the selected candidate on that frame. Detail selected Scale 0.25, Adaptivity 0 throughout.
+Table 3. Separate searches on three frames of the S05 cup-filling shot. Time includes surface reconstruction, cache writing, and rendering for the selected candidate on that frame. Detail selected Scale 0.25, Adaptivity 0 throughout.
 Frame | Passed (of 8) | Cost and Balanced: Scale / Adaptivity | Cost and Balanced: time (s) | Detail: time (s)
 71 | 5 | 0.75 / 0.005 | 22.9 | 35.9
 79 | 7 | 0.75 / 0 | 27.3 | 42.3
@@ -179,7 +179,7 @@ Image: ../figures/s06_blind_recommendations.png
 
 6. Discussion and Limitations
 
-Two choices had different consequences for the shots studied here. Increasing Adaptivity could remove millions of faces while leaving the visible folds and ligaments intact. Increasing Voxel Scale could remove a small droplet before mesh extraction began. Both choices reduced cache size in the jet shot, but the preferred setting depended on whether the shot needed those droplets and whether the limiting resource was time or storage. Likewise, a change in a highlight alone gives little information about its origin. In the cup shot, tests of the extraction mask and the collision field accounted for two effects that were initially visible on the liquid surface. Comparing the same camera view and checking which geometry reached the renderer were essential to interpreting both.
+Two choices had different consequences for the shots studied here. Increasing Adaptivity could remove millions of faces while leaving the visible folds and ligaments intact. In the jet shot, a few tiny droplets visible at Voxel Scale 0.75 were no longer discernible in the render at Scale 1.00. Both choices reduced cache size in the jet shot, but the preferred setting depended on whether the shot needed those droplets and whether the limiting resource was time or storage. Likewise, a change in a highlight alone gives little information about its origin. In the cup shot, tests of the extraction mask and the collision field accounted for two effects that were initially visible on the liquid surface. Comparing the same camera view and checking which geometry reached the renderer were essential to interpreting both.
 
 The measurements concern specific shots, materials, and settings in Karma. The SDF measurements describe proximity to a reconstructed surface. They provide no independent measurement of the physical liquid boundary. The anonymous clip assessment involved one observer who had built the scene, and the later mask comparisons were made with the settings visible. The Advisor currently evaluates a selected frame; a pass on that frame leaves motion between frames untested.
 

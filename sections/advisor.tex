@@ -18,11 +18,11 @@ Figure~\ref{fig:advisor-workflow} summarizes the pipeline, which proceeds from c
 \end{enumerate}
 
 \subsection{Operation on the cup-filling shot}
-We ran the complete procedure separately on three S05 frames, starting from the simulation cache and rendering eight candidates each time (Table~\ref{tab:advisor-frames}). On all three frames, only the fine reference reached the higher tier, and selecting it exceeded the Balanced allowance. On frame 80, the fastest passing configuration came from the sampled candidates.
+After the 16-configuration comparison, we increased the number of segments around the cup wall from 96 to 480 and reran the fluid simulation. Using this cache with the PFS Container mask disabled, the Advisor tested eight candidates independently on each of three frames (Table~\ref{tab:advisor-frames}). On all three frames, only the fine reference reached the higher tier, and selecting it exceeded the Balanced allowance. On frame 80, the fastest passing configuration came from the sampled candidates.
 
 \begin{table}[t]
 \centering\small
-\caption{Separate searches on three frames of the same S05 shot. Times are measured for the selected candidate on that frame. Detail selected Scale 0.25, Adaptivity 0 throughout.}
+\caption{Separate searches on three frames of the S05 cup-filling shot. Time includes surface reconstruction, cache writing, and rendering for the selected candidate on that frame. Detail selected Scale 0.25, Adaptivity 0 throughout.}
 \label{tab:advisor-frames}
 \setlength{\tabcolsep}{3pt}
 \begin{tabular}{@{}rrlrr@{}}
