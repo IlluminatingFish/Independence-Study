@@ -5,6 +5,7 @@
 \usepackage{subcaption}
 \usepackage{enumitem}
 \usepackage{placeins}
+\usepackage{stfloats}
 \usepackage{xurl}
 \settopmatter{printacmref=false,printccs=false,printfolios=true}
 \setcopyright{none}
@@ -42,9 +43,12 @@
 \input{sections/method}
 \input{sections/results}
 \input{sections/advisor}
+% Keep the Advisor figures ahead of the closing discussion.
+\FloatBarrier
+% Balance the closing page while still in its first column.
+\balance
 \input{sections/discussion}
 \input{sections/conclusion}
-\FloatBarrier
 \bibliographystyle{ACM-Reference-Format}
 \bibliography{references}
 \end{document}

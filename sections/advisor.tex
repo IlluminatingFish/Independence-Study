@@ -1,15 +1,15 @@
 \section{Houdini Surface Advisor}
-Selecting fluid-surface parameters requires balancing visible detail against reconstruction time, rendering time, and storage. These trade-offs depend on the shot, so suitable settings are difficult to determine from parameter values alone and often require repeated reconstruction and rendering. We present a Houdini Surface Advisor that combines historical experimental evidence with automatic evaluation of candidate renders to guide this selection. The system searches polygon reconstruction settings and presents alternatives for cost, detail, and a balance of the two.
 
-Figure~\ref{fig:advisor-workflow} summarizes the pipeline, which proceeds from candidate generation to surface reconstruction and rendering, visual assessment, and recommendation. Starting from a simulation cache, it produces candidate surfaces under a common reconstruction template and renders them with consistent camera, material, and lighting settings. Local image checks and measured processing, rendering, and storage costs then determine the recommended configurations, which are presented with previews and can be applied in the working Houdini scene.
-
-\begin{figure*}[t]
+\begin{figure*}[!tbp]
 \centering
 \includegraphics[width=\textwidth]{advisor_workflow.pdf}
 \caption{The Houdini Surface Advisor renders candidate polygon settings in the current shot and compares each render and its liquid matte with a fine reference. Passing candidates are ranked for Cost, Detail, and Balanced using their visual tier, total reconstruction and rendering time, and cache size. Multiple roles may select the same configuration. Uncertain candidates remain available for inspection.}
 \label{fig:advisor-workflow}
 \Description{Five stages run from left to right. Historical records and the current cache and shot feed a parameter-space diagram containing a fine reference, historical candidates, and exploratory samples. Each candidate passes through PFS reconstruction and Karma rendering. Assessment combines visual checks with the time spent on both stages and the size of the saved cache. Tier 2 and Tier 1 candidates proceed to role selection. Failed candidates stop. Three cards show the selected parameters for Cost, Detail, and Balanced.}
 \end{figure*}
+Selecting fluid-surface parameters requires balancing visible detail against reconstruction time, rendering time, and storage. These trade-offs depend on the shot, so suitable settings are difficult to determine from parameter values alone and often require repeated reconstruction and rendering. We present a Houdini Surface Advisor that combines historical experimental evidence with automatic evaluation of candidate renders to guide this selection. The system searches polygon reconstruction settings and presents alternatives for cost, detail, and a balance of the two.
+
+Figure~\ref{fig:advisor-workflow} summarizes the pipeline, which proceeds from candidate generation to surface reconstruction and rendering, visual assessment, and recommendation. Starting from a simulation cache, it produces candidate surfaces under a common reconstruction template and renders them with consistent camera, material, and lighting settings. Local image checks and measured processing, rendering, and storage costs then determine the recommended configurations, which are presented with previews and can be applied in the working Houdini scene.
 
 \begin{enumerate}
 \item \textbf{Historical evidence and candidate generation.} The search draws on historical fluid-surface experiments, including reconstruction settings, visual assessments, processing and rendering times, and cache sizes. It focuses on Voxel Scale, which controls reconstruction resolution, and Adaptivity, which controls mesh simplification. Candidates combine historically promising settings with sampled alternatives. Experiments with similar input grids and, when available, similar projected voxel sizes receive greater weight. A fine reference (Scale 0.25, Adaptivity 0 by default) provides a common basis for image comparison. Initial results can guide an additional trial.
@@ -18,6 +18,14 @@ Figure~\ref{fig:advisor-workflow} summarizes the pipeline, which proceeds from c
 \end{enumerate}
 
 \subsection{Operation on the cup-filling shot}
+
+\begin{figure*}[!tbp]
+\centering
+\includegraphics[width=\textwidth]{s05_advisor_opening.png}
+\caption{S05 at frame 71. The box locates the opening in the hanging sheet. Matched enlargements show the rendered surface (top) and the liquid matte (bottom, white denotes liquid). From left to right the crops show the fine reference, the candidate ranked second by SSIM, and the Cost choice. The opening closes in the middle candidate and remains visible in the Cost choice.}
+\label{fig:advisor-opening}
+\Description{A full view locates the lower-left opening. In the three matte crops a black hole interrupts the white liquid in the first and third crops. The middle crop is filled.}
+\end{figure*}
 After the 16-configuration comparison, we increased the number of segments around the cup wall from 96 to 480 and reran the fluid simulation. Using this cache with the PFS Container mask disabled, the Advisor tested eight candidates independently on each of three frames (Table~\ref{tab:advisor-frames}). On all three frames, only the fine reference reached the higher tier, and selecting it exceeded the Balanced allowance. On frame 80, the fastest passing configuration came from the sampled candidates.
 
 \begin{table}[t]
@@ -40,23 +48,15 @@ Frame & Passed & \multicolumn{2}{c}{Cost and Balanced} & Detail \\
 
 Frame 71 illustrates why the local check matters (Figure~\ref{fig:advisor-opening}). Scale 0.37203 with Adaptivity 0 ranked second among the eight images by SSIM (0.681). A 1,577-pixel opening at the lower left of the fine reference had no matching opening in the candidate's liquid matte, so the Advisor excluded it. The fastest passing candidate, Scale 0.75 with Adaptivity 0.005, retained the opening and scored 0.488 by SSIM.
 
-\begin{figure*}[t]
-\centering
-\includegraphics[width=\textwidth]{s05_advisor_opening.png}
-\caption{S05 at frame 71. The box locates the opening in the hanging sheet. Matched enlargements show the rendered surface (top) and the liquid matte (bottom, white denotes liquid). From left to right the crops show the fine reference, the candidate ranked second by SSIM, and the Cost choice. The opening closes in the middle candidate and remains visible in the Cost choice.}
-\label{fig:advisor-opening}
-\Description{A full view locates the lower-left opening. In the three matte crops a black hole interrupts the white liquid in the first and third crops. The middle crop is filled.}
-\end{figure*}
-
 The eight trials together took 226, 282, and 304 seconds of reconstruction and rendering on frames 71, 79, and 80, respectively. These are sums of trial times. The table reports only the cost of producing each selected frame.
 
 \subsection{Blind evaluation on a held-out dripping shot}
-We tested the Advisor on a sixth NB-FLIP shot at three instants: the last frame with an intact liquid neck (frame 9), the first frame after pinch-off (10), and first contact with the pool (13). One observer rated eight renders per frame in randomized order with settings, costs, and recommendation roles hidden. On frames 9 and 13, the fastest recommendations the observer accepted saved 10.78 and 5.51 seconds, respectively, in reconstruction and rendering relative to the fine reference. At pinch-off, the observer accepted the fine reference selected for Detail (Figure~\ref{fig:s06-drip}).
 
-\begin{figure*}[t]
+\begin{figure}[!tbp]
 \centering
-\includegraphics[width=0.76\textwidth]{s06_blind_recommendations.png}
+\includegraphics[width=\linewidth]{s06_blind_recommendations.png}
 \caption{Blind evaluation on S06. Each panel shows a recommendation the observer accepted for that frame. At each of frames 9 and 13, one configuration filled both the Cost and Balanced roles. At frame 10, the observer accepted the fine reference selected for Detail.}
 \label{fig:s06-drip}
 \Description{Three views of a falling drop in chronological order. It is attached by a narrow neck at frame 9, separated at frame 10, and touching the pool at frame 13.}
-\end{figure*}
+\end{figure}
+We tested the Advisor on a sixth NB-FLIP shot at three instants: the last frame with an intact liquid neck (frame 9), the first frame after pinch-off (10), and first contact with the pool (13). One observer rated eight renders per frame in randomized order with settings, costs, and recommendation roles hidden. On frames 9 and 13, the fastest recommendations the observer accepted saved 10.78 and 5.51 seconds, respectively, in reconstruction and rendering relative to the fine reference. At pinch-off, the observer accepted the fine reference selected for Detail (Figure~\ref{fig:s06-drip}).
