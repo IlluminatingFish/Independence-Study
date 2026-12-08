@@ -27,10 +27,10 @@ In S04, the jet sheets and ligaments studied by \citet{chen2013} motivated a sho
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=\linewidth]{s04_jet_pipeline.png}
-\caption{Houdini network for the colliding jets (S04). The two inlets feed one NB-FLIP simulation. Below the shared simulation cache, the four Particle Fluid Surface branches produce, from left to right, polygon meshes at Adaptivity 0.020, 0, and 0.005, and a surface VDB.}
+\input{figures/s04_pipeline_panels}
+\caption{Houdini network for the colliding jets (S04), shown in two adjacent crops. (a) The two inlets feed one NB-FLIP simulation and a shared cache. (b) Four Particle Fluid Surface branches read that cache and produce, from left to right, polygon meshes at Adaptivity 0.020, 0, and 0.005, and a surface VDB. The shared cache node appears in both crops.}
 \label{fig:pipeline}
-\Description{The FLIP container, left and right tube sources, and inlet-velocity wrangle appear above the solver. Fluid Compress connects the solver to the original water cache. Four wires fan out from that cache to the reconstruction nodes, each followed by a file cache and an output.}
+\Description{Two cropped views show the same Houdini network. The left view contains the FLIP container, both sources, the velocity wrangle, solver, Fluid Compress, and shared cache. The right view repeats the shared cache above its four reconstruction branches. Each branch ends with a file cache and an output. Labels below identify the three polygon Adaptivities and the VDB output.}
 \end{figure*}
 
 \subsection{Comparison design and controls}

@@ -69,8 +69,9 @@ Two tube sources and their FLIP Boundary nodes define the incoming jets in S04 (
 
 In S04, the jet sheets and ligaments studied by Chen et al. (2013) motivated a shot with frequent changes of curvature and connectivity. We use the shot to test mesh simplification. Each branch writes its own surface cache. Both VDB gradient-interpolation methods read the single VDB cache. Karma renders the comparisons with the same camera, material, and lighting.
 
-Figure 1. Houdini network for the colliding jets (S04). The two inlets feed one NB-FLIP simulation. Below the shared simulation cache, the four Particle Fluid Surface branches produce, from left to right, polygon meshes at Adaptivity 0.020, 0, and 0.005, and a surface VDB.
-Image: ../figures/s04_jet_pipeline.png
+Figure 1. Houdini network for the colliding jets (S04), shown in two adjacent crops. (a) The two inlets feed one NB-FLIP simulation and a shared cache. (b) Four Particle Fluid Surface branches read that cache and produce, from left to right, polygon meshes at Adaptivity 0.020, 0, and 0.005, and a surface VDB. The shared cache node appears in both crops.
+Image source: ../figures/s04_jet_pipeline.png
+Paper layout: ../figures/s04_pipeline_panels.tex
 
 3.3 Comparison design and controls
 

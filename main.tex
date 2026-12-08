@@ -22,6 +22,7 @@
 \makeatother
 \input{metadata}
 \graphicspath{{figures/}}
+\input{figures/panel_style}
 \setlength{\emergencystretch}{2em}
 \setlist{topsep=0.4em,itemsep=0.25em,parsep=0pt,leftmargin=*}
 \title[NB-FLIP Surface Representation and Parameter Selection]{%
@@ -42,6 +43,8 @@
 \input{sections/background}
 \input{sections/method}
 \input{sections/results}
+% Finish the comparative-result figures before introducing the Advisor.
+\FloatBarrier
 \input{sections/advisor}
 % Keep the Advisor figures ahead of the closing discussion.
 \FloatBarrier

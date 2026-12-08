@@ -1,0 +1,108 @@
+{
+  "coordinate_convention": "[left, top, right, bottom], origin at top left; right and bottom excluded.",
+  "method": "LaTeX graphicx clipping over unchanged archived bitmaps; panel labels are typeset separately. Rendered data and node connections are not synthesized or retouched.",
+  "label_style": {
+    "file": "figures/panel_style.tex",
+    "title_pt": 8,
+    "detail_pt": 7,
+    "family": "manuscript sans serif"
+  },
+  "figures": [
+    {
+      "figure": 1,
+      "layout": "figures/s04_pipeline_panels.tex",
+      "source": "figures/s04_jet_pipeline.png",
+      "source_sha256": "be2e814a23def882b875eaa7a96a27a0dc631934ddc22c941fcd9f33e1b79985",
+      "visible_pixel_boxes_xyxy": [
+        [
+          470,
+          0,
+          1010,
+          515
+        ],
+        [
+          0,
+          425,
+          1415,
+          803
+        ]
+      ],
+      "source_dpi_for_graphicx_trim": 168
+    },
+    {
+      "figure": 2,
+      "layout": "figures/s04_adaptivity_panels.tex",
+      "source": "figures/s04_adaptivity_comparison.png",
+      "source_sha256": "62d5b8f61c4ebf71b9fc5d93dec43257ca6c152f92a7e07c26799e237b98e7f3",
+      "visible_pixel_boxes_xyxy": [
+        [
+          0,
+          105,
+          1308,
+          1252
+        ]
+      ],
+      "source_dpi_for_graphicx_trim": 300
+    },
+    {
+      "figure": 3,
+      "layout": "figures/s02_reflection_panels.tex",
+      "source": "figures/s02_red_source.png",
+      "source_sha256": "8ca579054216f8adaded9aa2276a86d4a00071b7f3637c35256b7c55115205ee",
+      "visible_pixel_boxes_xyxy": [
+        [
+          0,
+          62,
+          1766,
+          390
+        ]
+      ],
+      "source_dpi_for_graphicx_trim": 300
+    },
+    {
+      "figure": 4,
+      "layout": "figures/s05_mask_panels.tex",
+      "source": "figures/s05_mask_control.png",
+      "source_sha256": "cd2297b3e8d54d29440f6adcd0f78be49f7fb080adc6049d991abf7823a53315",
+      "visible_pixel_boxes_xyxy": [
+        [
+          0,
+          73,
+          2554,
+          773
+        ]
+      ],
+      "source_dpi_for_graphicx_trim": 360
+    },
+    {
+      "figure": 6,
+      "layout": "figures/s05_opening_panels.tex",
+      "source": "figures/s05_advisor_opening.png",
+      "source_sha256": "fd5584444bfde19359dfbc8723970c48dddcb86647d14a9c6ddfc8250d478d00",
+      "visible_pixel_boxes_xyxy": [
+        [
+          0,
+          100,
+          1658,
+          750
+        ]
+      ],
+      "source_dpi_for_graphicx_trim": 300
+    },
+    {
+      "figure": 7,
+      "layout": "figures/s06_drip_panels.tex",
+      "source": "figures/s06_blind_recommendations.png",
+      "source_sha256": "2749ce550d666ff3612658629b69ccb008fe6561f06ed7b5cf521df36f5c12a7",
+      "visible_pixel_boxes_xyxy": [
+        [
+          0,
+          118,
+          1836,
+          1398
+        ]
+      ],
+      "source_dpi_for_graphicx_trim": 300
+    }
+  ]
+}

@@ -42,6 +42,9 @@ vendor/acmart/           Original template source and provenance.
 sections/                Editable draft text, divided by topic.
 references.bib           Verified starting bibliography; expand before submission.
 figures/                 Render comparisons, node network, and liquid-matte figure.
+figures/*_panels.tex     Cropped views with shared 8 pt / 7 pt LaTeX labels; original
+                        bitmap sources are retained. Crop bounds and source hashes
+                        are recorded in evidence/figure_layouts.json.
 evidence/                Supporting measurements and figure provenance.
 reading/                 English and Chinese plain-text reading copies of this draft.
 

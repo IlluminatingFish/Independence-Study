@@ -1,0 +1,31 @@
+% Publication layout over unchanged source images.
+% Two views of the same network; retain the original pixels and wire connections.
+\begin{minipage}[c]{0.37\linewidth}
+\FigurePanelLabel{(a) Simulation and cache}{Two inlets $\rightarrow$ NB-FLIP $\rightarrow$ cache}
+\vspace{2pt}
+\includegraphics[width=\linewidth,trim={201.428571bp 123.428571bp 173.571429bp 0.000000bp},clip]{s04_jet_pipeline.png}
+\end{minipage}%
+\hfill
+\begin{minipage}[c]{0.61\linewidth}
+\FigurePanelLabel{(b) Surface reconstruction}{Shared simulation cache $\rightarrow$ four PFS branches}
+\vspace{2pt}
+\includegraphics[width=\linewidth,trim={0.000000bp 0.000000bp 0.000000bp 182.142857bp},clip]{s04_jet_pipeline.png}
+\par\vspace{3pt}
+\begin{minipage}[t]{.245\linewidth}
+\FigurePanelLabel{Polygon}{Adaptivity 0.020}
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{.245\linewidth}
+\FigurePanelLabel{Polygon}{Adaptivity 0}
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{.245\linewidth}
+\FigurePanelLabel{Polygon}{Adaptivity 0.005}
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{.245\linewidth}
+\FigurePanelLabel{VDB}{Surface SDF}
+\end{minipage}%
+\par\vspace{2pt}
+
+\end{minipage}
